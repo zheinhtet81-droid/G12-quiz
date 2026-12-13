@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 12 Smart Mastery — Cognitive Study System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+    }
+    .glass {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .priority-red { border-left: 5px solid #ef4444 !important; }
+    .priority-orange { border-left: 5px solid #f97316 !important; }
+    .priority-yellow { border-left: 5px solid #eab308 !important; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 glass border-b border-slate-800 px-4 py-3">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-lg shadow-lg shadow-indigo-500/20">
+          G12
+        </div>
+        <div>
+          <h1 id="app-title" class="font-bold text-base sm:text-lg leading-tight text-white">Grade 12 Smart Mastery</h1>
+          <p class="text-xs text-slate-400">Active Recall • Spaced Repetition • Priority Tagging</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="promptUserName()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+          <span>👤</span>
+          <span id="display-username">Student</span>
+        </button>
+
+        <div class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center gap-1">
+          <span>🔥</span>
+          <span id="streak-count">0</span> Streak
+        </div>
+
+        <button onclick="openShareModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-md shadow-emerald-600/20 flex items-center gap-1.5 transition">
+          <span>📤</span>
+          <span>Share Progress</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- Chapter Selector & Overall Mastery Dashboard -->
+    <section class="glass rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex-1">
+          <label class="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">Select Chapter / Subject</label>
+          <select id="chapter-select" onchange="loadChapterById(this.value)" class="w-full sm:w-auto min-w-[280px] bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-medium text-white focus:outline-none focus:border-indigo-500">
+          </select>
+        </div>
+
+        <!-- Priority Summary Counters -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="startFilteredPractice('priority', 'red')" class="px-3 py-1.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+            <span>အနီ: <strong id="count-red">0</strong></span>
+          </button>
+          <button onclick="startFilteredPractice('priority', 'orange')" class="px-3 py-1.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/40 text-orange-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+            <span>လိမ္မော်: <strong id="count-orange">0</strong></span>
+          </button>
+          <button onclick="startFilteredPractice('priority', 'yellow')" class="px-3 py-1.5 rounded-xl bg-yellow-500/15 hover:bg-yellow-500/25 border border-yellow-500/40 text-yellow-300 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span>
+            <span>အဝါ: <strong id="count-yellow">0</strong></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Stats -->
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs text-slate-300">
+          <span>Mastery Progress: <strong id="mastery-pct" class="text-indigo-400">0%</strong> (<span id="mastered-num">0</span>/<span id="total-num">0</span> Mastered)</span>
+          <span>Due for Review: <strong id="due-num" class="text-amber-400">0</strong></span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="mastery-bar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="flex gap-2 overflow-x-auto pt-1 pb-1">
+        <button onclick="switchTab('study')" id="tab-study" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white whitespace-nowrap transition">
+          🧠 Smart Practice
+        </button>
+        <button onclick="switchTab('priority-sheet')" id="tab-priority-sheet" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">
+          🎨 အရောင်ခွဲ မှတ်စုစာရွက်
+        </button>
+        <button onclick="switchTab('cheatsheet')" id="tab-cheatsheet" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">
+          📋 Quick Cheat Sheet
+        </button>
+        <button onclick="switchTab('analytics')" id="tab-analytics" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 whitespace-nowrap transition">
+          📊 ရလဒ်သုံးသပ်ချက်
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 1: SMART PRACTICE MODE -->
+    <section id="view-study" class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setPracticeFilter('smart')" data-filter="smart" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+            ✨ Smart Mix (All)
+          </button>
+          <button onclick="setPracticeFilter('due')" data-filter="due" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+            ⏰ ပြန်နွေးရန် (Due)
+          </button>
+          <button onclick="setPracticeFilter('wrong')" data-filter="wrong" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+            ❌ မှားခဲ့သည်များ (<span id="wrong-count">0</span>)
+          </button>
+          <button onclick="setPracticeFilter('tf')" data-filter="tf" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+            True/False
+          </button>
+          <button onclick="setPracticeFilter('blank')" data-filter="blank" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+            Blank Type
+          </button>
+          <button onclick="setPracticeFilter('mcq')" data-filter="mcq" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+            MCQ
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-400">
+          ပုစ္ဆာ <strong id="q-index-display" class="text-white">1</strong> / <span id="q-total-display">85</span>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="question-card" class="glass rounded-2xl p-5 sm:p-7 space-y-5 fade-in transition-all">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-type-badge" class="px-2.5 py-1 rounded-md text-[11px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              TRUE / FALSE
+            </span>
+            <span id="q-topic-badge" class="text-xs text-slate-400 font-medium">Topic</span>
+          </div>
+
+          <!-- 3-Color Priority Buttons -->
+          <div class="flex items-center gap-1.5 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 mr-1">အရေးကြီးအဆင့်:</span>
+            <button onclick="togglePriority('red')" id="btn-prio-red" class="w-6 h-6 rounded-full bg-red-500/20 hover:bg-red-500/40 border border-red-500 flex items-center justify-center text-[10px] transition" title="🔴 အရေးကြီးဆုံး">🔴</button>
+            <button onclick="togglePriority('orange')" id="btn-prio-orange" class="w-6 h-6 rounded-full bg-orange-500/20 hover:bg-orange-500/40 border border-orange-500 flex items-center justify-center text-[10px] transition" title="🟠 ဒုတိယအရေးကြီး">🟠</button>
+            <button onclick="togglePriority('yellow')" id="btn-prio-yellow" class="w-6 h-6 rounded-full bg-yellow-500/20 hover:bg-yellow-500/40 border border-yellow-400 flex items-center justify-center text-[10px] transition" title="🟡 သတိထားရန်">🟡</button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h2 id="q-text" class="text-lg sm:text-xl font-semibold text-white leading-relaxed">Loading question...</h2>
+
+          <div>
+            <button onclick="toggleHint()" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1.5 transition">
+              <span>💡</span>
+              <span id="hint-btn-text">Hint ကြည့်မယ် (အရိပ်အမြွက်)</span>
+            </button>
+            <div id="hint-box" class="hidden mt-2 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs sm:text-sm leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Confidence Check -->
+        <div id="confidence-box" class="bg-slate-900/70 p-3 rounded-xl border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs text-slate-400">🧠 အဖြေမရွေးခင် စိတ်ထဲမှာ ဘယ်လောက်သေချာလဲ?</span>
+          <div class="flex gap-2">
+            <button onclick="setConfidence('sure')" id="conf-sure" class="px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">💯 100% သေချာတယ်</button>
+            <button onclick="setConfidence('guess')" id="conf-guess" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700 transition">🤔 မှန်းဖြေကြည့်မယ်</button>
+          </div>
+        </div>
+
+        <!-- Answer Area -->
+        <div id="answer-area" class="space-y-3"></div>
+
+        <!-- Feedback Box -->
+        <div id="feedback-box" class="hidden space-y-4 pt-3 border-t border-slate-800 fade-in">
+          <div id="feedback-banner" class="p-3.5 rounded-xl font-semibold text-sm flex items-center justify-between"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-1.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-400">📖 ရှင်းလင်းချက် (Explanation)</div>
+              <p id="exp-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 space-y-1">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">🧠 Memory Hook (မှတ်ဉာဏ်ချိတ်ဆက်နည်း)</div>
+                <p id="hook-text" class="text-xs sm:text-sm text-emerald-100 leading-relaxed"></p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-rose-950/40 border border-rose-500/30 space-y-1">
+                <div class="text-xs font-bold uppercase tracking-wider text-rose-400">⚠️ Exam Trap (စာမေးပွဲ ထောင်ချောက်)</div>
+                <p id="trap-text" class="text-xs sm:text-sm text-rose-100 leading-relaxed"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 space-y-2">
+            <div class="text-xs text-slate-400 font-medium text-center">
+              ⏱️ Spaced Repetition: ဒီပုစ္ဆာကို ဘယ်လောက်မှတ်မိသွားပြီလဲ?
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="rateAndNext('hard')" class="py-2 px-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/40 text-rose-300 text-xs font-semibold transition">😓 ခက်တယ် (ခဏနေပြန်မေး)</button>
+              <button onclick="rateAndNext('good')" class="py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 text-xs font-semibold transition">🙂 သင့်တင့်တယ် (မနက်ဖြန်)</button>
+              <button onclick="rateAndNext('easy')" class="py-2 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">😎 လွယ်တယ် (ကျွမ်းကျင်ပြီ)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="prevQuestion()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">← အရှေ့ပုစ္ဆာ</button>
+          <button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition">ကျော်သွားမယ် →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PRIORITY COLOR SHEET -->
+    <section id="view-priority-sheet" class="hidden space-y-4 fade-in">
+      <div class="glass rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-white">🎨 ကိုယ်တိုင် အရောင်ခွဲမှတ်သားထားသော မေးခွန်းများ</h2>
+            <p class="text-xs text-slate-400">စာမေးပွဲနီးချိန်တွင် အနီရောင်နှင့် လိမ္မော်ရောင်များကို အမြန်ပြန်နွေးပါ။</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="renderPriorityList('all')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-semibold text-white">အားလုံး</button>
+            <button onclick="renderPriorityList('red')" class="px-3 py-1.5 rounded-lg bg-red-500/20 text-red-300 text-xs font-semibold">🔴 အနီ</button>
+            <button onclick="renderPriorityList('orange')" class="px-3 py-1.5 rounded-lg bg-orange-500/20 text-orange-300 text-xs font-semibold">🟠 လိမ္မော်</button>
+            <button onclick="renderPriorityList('yellow')" class="px-3 py-1.5 rounded-lg bg-yellow-500/20 text-yellow-300 text-xs font-semibold">🟡 အဝါ</button>
+          </div>
+        </div>
+        <div id="priority-list-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: QUICK CHEAT SHEET -->
+    <section id="view-cheatsheet" class="hidden space-y-4 fade-in">
+      <div class="glass rounded-2xl p-5 space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-white">📋 Quick Reference Cheat Sheet</h2>
+          <p class="text-xs text-slate-400">3d Series Transition Elements (Sc မှ Zn) ကျက်မှတ်စရာ အနှစ်ချုပ်ဇယား</p>
+        </div>
+        <div id="key-rules-box" class="space-y-2"></div>
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-900 text-slate-300 uppercase">
+              <tr>
+                <th class="p-3">Z</th>
+                <th class="p-3">Element</th>
+                <th class="p-3">Atom Config</th>
+                <th class="p-3">Common Ions</th>
+                <th class="p-3">Key Exam Facts & Uses</th>
+              </tr>
+            </thead>
+            <tbody id="cheatsheet-tbody" class="divide-y divide-slate-800 bg-slate-900/40"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RESULT ANALYTICS -->
+    <section id="view-analytics" class="hidden space-y-4 fade-in">
+      <div class="glass rounded-2xl p-5 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-white">📊 ရလဒ်သုံးသပ်ချက် (Performance & Weak Area Analysis)</h2>
+            <p class="text-xs text-slate-400">ခေါင်းစဉ်ခွဲအလိုက် ကျွမ်းကျင်မှုနှင့် ပြန်လည်လေ့ကျင့်ရန် အကြံပြုချက်</p>
+          </div>
+          <button onclick="resetChapterProgress()" class="px-3 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold">🔄 Reset Chapter Data</button>
+        </div>
+        <div id="analytics-summary-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        <div id="topic-breakdown-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Study Buddy Share Modal -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass max-w-md w-full rounded-2xl p-5 space-y-4 border border-slate-700 fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-white">📤 သူငယ်ချင်းများထံ စာလုပ်ပြီးစီးမှု မျှဝေရန်</h3>
+        <button onclick="closeShareModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+      </div>
+      <p class="text-xs text-slate-300">အောက်ပါ Progress Card စာသားကို Copy ကူးပြီး သူငယ်ချင်းတွေရဲ့ Group ထဲ ပို့လိုက်ပါ။</p>
+      <div id="share-card-preview" class="p-4 rounded-xl bg-slate-950 border border-indigo-500/40 text-xs font-mono text-emerald-300 whitespace-pre-line leading-relaxed"></div>
+      <div class="flex gap-2 justify-end">
+        <button onclick="closeShareModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300">ပိတ်မည်</button>
+        <button onclick="copyShareText()" id="copy-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white">📋 Copy Status</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EMBEDDED CHAPTERS DATA ==================== -->
+  <!-- နောက်ထပ် အခန်းအသစ်လာတိုင်း CHAPTERS_DATA array ထဲမှာ object အသစ်ထည့်ရုံပါပဲ -->
+  <script>
+    const CHAPTERS_DATA = [
+      {
+        "id": "chem_ch6",
+        "subject": "Chemistry",
+        "chapter": "Chapter 6: Transition Elements",
+        "cheatSheet": {
+          "elements3d": [
+            {"z": 21, "sym": "Sc", "name": "Scandium", "config": "[Ar] 4s² 3d¹", "ion": "Sc³⁺ (3d⁰ - colourless)", "note": "First 3d element; fixed +3 oxidation state"},
+            {"z": 22, "sym": "Ti", "name": "Titanium", "config": "[Ar] 4s² 3d²", "ion": "Ti⁴⁺ (3d⁰)", "note": "Roofs, hip bone replacements, eyeglass frames; TiCl₄ for HDPE"},
+            {"z": 23, "sym": "V", "name": "Vanadium", "config": "[Ar] 4s² 3d³", "ion": "V²⁺ to V⁵⁺", "note": "Forms steel alloys with iron; V₂O₅ catalyst"},
+            {"z": 24, "sym": "Cr", "name": "Chromium", "config": "[Ar] 4s¹ 3d⁵", "ion": "Cr³⁺ (3d³)", "note": "Exception (4s¹ 3d⁵ half-filled); stainless steel"},
+            {"z": 25, "sym": "Mn", "name": "Manganese", "config": "[Ar] 4s² 3d⁵", "ion": "Mn²⁺ (3d⁵) to Mn⁷⁺", "note": "Highest oxidation state (+7); railway tracks steel; octane rating"},
+            {"z": 26, "sym": "Fe", "name": "Iron", "config": "[Ar] 4s² 3d⁶", "ion": "Fe²⁺ (3d⁶), Fe³⁺ (3d⁵)", "note": "Ferromagnetic; 8x heavier than Na (1 cm³); treats anemia"},
+            {"z": 27, "sym": "Co", "name": "Cobalt", "config": "[Ar] 4s² 3d⁷", "ion": "Co²⁺ (3d⁷)", "note": "Ferromagnetic; brilliant blue pigment/paint/ink"},
+            {"z": 28, "sym": "Ni", "name": "Nickel", "config": "[Ar] 4s² 3d⁸", "ion": "Ni²⁺ (3d⁸)", "note": "Ferromagnetic; stainless steel; hydrogenation of alkene catalyst; poor reducing agent"},
+            {"z": 29, "sym": "Cu", "name": "Copper", "config": "[Ar] 4s¹ 3d¹⁰", "ion": "Cu⁺ (3d¹⁰), Cu²⁺ (3d⁹)", "note": "Exception (4s¹ 3d¹⁰); brownish-red colour; electrical wire; Wilson's & Menkes disease"},
+            {"z": 30, "sym": "Zn", "name": "Zinc", "config": "[Ar] 4s² 3d¹⁰", "ion": "Zn²⁺ (3d¹⁰ - colourless)", "note": "Lowest melting point in 3d; fixed +2 oxidation state"}
+          ],
+          "keyRules": [
+            "4s orbital သည် outermost ဖြစ်သော်လည်း 3d ထက် စွမ်းအင်အနည်းငယ် နိမ့် (slightly lower in energy) သည် → အရင်ဖြည့်၊ အရင်ထွက်။",
+            "Neutral Atom Config: (n-1)d¹⁻¹⁰ ns¹⁻² | Ion Config: (n-1)d¹⁻¹⁰",
+            "Series အစ-အဆုံး: 3d (Sc–Zn: 21–30) | 4d (Y–Cd) | 5d (La–Hg) | f-block (Lanthanides & Actinides = inner transition)",
+            "Ferromagnetic ၃ မျိုး: Iron (Fe), Cobalt (Co), Nickel (Ni)",
+            "Variable oxidation state မပြသော အတွဲ: Sc (+3) နှင့် Zn (+2)"
+          ]
+        },
+        "questions": [
+          {"id": "ch6_tf_1", "type": "tf", "topic": "The 3d Series Transition Elements", "question": "1. The f-block lanthanide and actinide series are called the outer transition elements.", "answer": "FALSE", "hint": "f-block elements တွေကို outer လို့ခေါ်သလား၊ inner လို့ခေါ်သလား စဉ်းစားကြည့်ပါ။", "explanation": "FALSE ဖြစ်ပါသည်။ Lanthanide နှင့် Actinide series (f-block) များကို **inner transition elements** ဟုခေါ်ပြီး d-block elements များကိုသာ (outer) transition elements ဟုခေါ်ပါသည်။", "memoryHook": "f-block = အတွင်းပိုင်းမှာ ဖြည့်ရလို့ Inner Transition (f = Inside/Inner)!", "examTrap": "စာမေးပွဲတွင် 'outer' နှင့် 'inner' ကို လှည့်မေးတတ်သည်။"},
+          {"id": "ch6_tf_2", "type": "tf", "topic": "The 3d Series Transition Elements", "question": "2. The second series (4d) transition elements run from yttrium through cadmium.", "answer": "TRUE", "hint": "4d series သည် Yttrium (Z=39) မှစပြီး Cadmium (Z=48) တွင် ဆုံးသည်။", "explanation": "TRUE ဖြစ်ပါသည်။ 3d series သည် Sc မှ Zn၊ 4d series သည် Yttrium (Y) မှ Cadmium (Cd)၊ 5d series သည် Lanthanum (La) မှ Mercury (Hg) အထိ ဖြစ်သည်။", "memoryHook": "3d: Sc–Zn | 4d: Y–Cd | 5d: La–Hg (အစနှင့်အဆုံး ဒြပ်စင်အတွဲများကို တွဲမှတ်ပါ)", "examTrap": "4d နှင့် 5d အစ-အဆုံး ဒြပ်စင်များ မမှားစေရန် ဂရုပြုပါ။"},
+          {"id": "ch6_tf_3", "type": "tf", "topic": "Electronic Configurations", "question": "3. Although the 4s orbital is the outermost orbital, it is slightly higher in energy than the 3d orbitals.", "answer": "FALSE", "hint": "Aufbau principle အရ electron စဖြည့်တဲ့အခါ 4s နဲ့ 3d ဘယ်ဟာကို အရင်ဖြည့်ရသလဲ?", "explanation": "FALSE ဖြစ်ပါသည်။ 4s orbital သည် အပြင်ဘက်ဆုံး (outermost) ဖြစ်သော်လည်း စွမ်းအင်အားဖြင့် 3d orbitals များထက် **အနည်းငယ် နိမ့် (slightly lower in energy)** ပါသည်။", "memoryHook": "4s ကို အရင်ဖြည့်ရတယ်ဆိုကတည်းက 4s က စွမ်းအင်ပိုနိမ့် (Lower energy) လို့ပါ!", "examTrap": "higher နှင့် lower စကားလုံး တစ်လုံးတည်း ပြောင်းမေးထားခြင်း ဖြစ်သည်။"},
+          {"id": "ch6_tf_4", "type": "tf", "topic": "Electronic Configurations", "question": "4. The electronic configuration of Ti can be represented using the argon core as [Ar] 4s² 3d².", "answer": "TRUE", "hint": "Titanium (₂₂Ti) တွင် electron စုစုပေါင်း ၂၂ လုံးရှိပြီး [Ar] သည် ၁၈ လုံး ဖြစ်သည်။", "explanation": "TRUE ဖြစ်ပါသည်။ ₂₂Ti ၏ configuration မှာ [Ar] 4s² 3d² ဖြစ်သည်။", "memoryHook": "Ti = Atomic No. 22 → 2 နဲ့ 2 နှစ်လုံးပါလို့ 4s² 3d²!", "examTrap": "Cr (24) နှင့် Cu (29) တို့သာ 4s¹ ခြွင်းချက်ဖြစ်သည်။"},
+          {"id": "ch6_tf_5", "type": "tf", "topic": "Electronic Configurations", "question": "5. In general, the neutral atoms of most of the transition elements have an essential electronic configuration of (n-1)d¹⁻¹⁰ ns¹⁻².", "answer": "TRUE", "hint": "Transition elements များ၏ general essential electronic configuration ပုံသေနည်းကို စစ်ဆေးပါ။", "explanation": "TRUE ဖြစ်ပါသည်။ Transition elements အများစု၏ neutral atom များတွင် essential electronic configuration မှာ (n-1)d¹⁻¹⁰ ns¹⁻² ဖြစ်သည်။", "memoryHook": "Neutral atom = (n-1)d¹⁻¹⁰ ns¹⁻² | Ion = (n-1)d¹⁻¹⁰", "examTrap": "ns¹⁻² အစား ns² ဟု တစ်မျိုးတည်းရေးထားလျှင် Cr, Cu (ns¹) ကြောင့် မှားနိုင်သည်။"},
+          {"id": "ch6_tf_6", "type": "tf", "topic": "Electronic Configurations", "question": "6. Essential electronic configuration of ₂₄Cr is 4s² 3d⁴.", "answer": "FALSE", "hint": "Chromium (₂₄Cr) သည် half-filled stability အရ ခြွင်းချက် ဖြစ်သည်။", "explanation": "FALSE ဖြစ်ပါသည်။ ₂₄Cr သည် 3d orbital တစ်ဝက်ပြည့် တည်ငြိမ်မှု ရရှိရန် **4s¹ 3d⁵** ဖြစ်သည်။", "memoryHook": "Cr (24) နဲ့ Cu (29) ဟာ 4s¹ ခြွင်းချက်နှစ်ကောင်! (Cr = 4s¹ 3d⁵, Cu = 4s¹ 3d¹⁰)", "examTrap": "စာမေးပွဲတွင် အမေးအများဆုံး ခြွင်းချက်မေးခွန်း ဖြစ်သည်။"},
+          {"id": "ch6_tf_7", "type": "tf", "topic": "Electronic Configurations", "question": "7. The number of 3d electrons in Mn is five.", "answer": "TRUE", "hint": "Manganese (₂₅Mn) ၏ essential electronic configuration မှာ 4s² 3d⁵ ဖြစ်သည်။", "explanation": "TRUE ဖြစ်ပါသည်။ ₂₅Mn သည် [Ar] 4s² 3d⁵ ဖြစ်သောကြောင့် 3d electron ၅ လုံး ရှိပါသည်။", "memoryHook": "Mn = Atomic No. 25 → အဆုံးဂဏန်း 5 ဖြစ်လို့ 3d⁵!", "examTrap": "Mn နှင့် Fe (3d⁶) မမှားပါစေနှင့်။"},
+          {"id": "ch6_tf_8", "type": "tf", "topic": "Electronic Configurations", "question": "8. The transition elements usually lose the electron from the d-orbital first.", "answer": "FALSE", "hint": "Ion ဖြစ်ပေါ်တဲ့အခါ အပြင်ဘက်ဆုံး (outermost) orbital ကနေ အရင်ထွက်ရပါတယ်။", "explanation": "FALSE ဖြစ်ပါသည်။ Ion ဖြစ်ပေါ်သောအခါ outermost ဖြစ်သော **4s** မှ electron ကို အရင်ဆုံး ဆုံးရှုံးပြီးမှ 3d မှ ထွက်ပါသည်။", "memoryHook": "ဖြည့်တော့ 4s အရင်ဖြည့်၊ ထွက်တော့လည်း 4s အရင်ထွက်!", "examTrap": "d-orbital ဟု လှည့်မေးထားခြင်း ဖြစ်သည်။"},
+          {"id": "ch6_tf_9", "type": "tf", "topic": "Electronic Configurations of Ions", "question": "9. The number of 3d electrons in Fe³⁺ is 5.", "answer": "TRUE", "hint": "₂₆Fe = [Ar] 4s² 3d⁶ မှ electron ၃ လုံး ထုတ်ပစ်ပါ။", "explanation": "TRUE ဖြစ်ပါသည်။ Fe³⁺ = [Ar] 3d⁵ ဖြစ်သွားသဖြင့် 3d electron ၅ လုံး ကျန်ပါသည်။", "memoryHook": "Fe (26) → 26 - 3 = 23 electrons → [Ar](18) + 3d⁵ (5) = 23!", "examTrap": "Fe²⁺ ဆိုလျှင် 3d⁶ ဖြစ်ပြီး Fe³⁺ မှသာ 3d⁵ ဖြစ်သည်။"},
+          {"id": "ch6_tf_10", "type": "tf", "topic": "General Properties", "question": "10. Transition elements are silvery-white except for copper, which is brownish-red in colour.", "answer": "TRUE", "hint": "Copper (ကြေးနီ) ရဲ့ အရောင်ကို စဉ်းစားကြည့်ပါ။", "explanation": "TRUE ဖြစ်ပါသည်။ 3d transition elements အများစုသည် silvery-white ဖြစ်ပြီး Copper တစ်ခုတည်းသာ brownish-red ရှိပါသည်။", "memoryHook": "အားလုံး Silvery-white၊ ကြေးနီ (Cu) တစ်ခုတည်း Brownish-red!", "examTrap": "Blank type တွင်လည်း 'copper' ဟု ဖြည့်ခိုင်းလေ့ရှိသည်။"},
+          {"id": "ch6_tf_11", "type": "tf", "topic": "General Properties", "question": "11. The colours of all 3d transition elements are silvery-white.", "answer": "FALSE", "hint": "'all' (အားလုံး) ဟုတ်ပါသလား?", "explanation": "FALSE ဖြစ်ပါသည်။ Copper သည် brownish-red ဖြစ်သောကြောင့် 'all' မမှန်ပါ။", "memoryHook": "'all' (အားလုံး) ပါရင် ခြွင်းချက်ရှိမရှိ အမြဲစစ်ပါ!", "examTrap": "Copper ခြွင်းချက်ကို မေ့သွားလျှင် TRUE ဟု မှားဖြေမိတတ်သည်။"},
+          {"id": "ch6_tf_12", "type": "tf", "topic": "General Properties", "question": "12. In general, transition metals do not corrode readily in the solution.", "answer": "FALSE", "hint": "ဘယ်နေရာမှာ do not corrode readily ဖြစ်တာလဲ?", "explanation": "FALSE ဖြစ်ပါသည်။ မူရင်းဝါကျမှာ '**in the atmosphere**' ဖြစ်ပြီး 'in the solution' မဟုတ်ပါ။", "memoryHook": "Corrode မဖြစ်တာ = in the atmosphere (လေထုထဲမှာ)!", "examTrap": "'in the atmosphere' ကို 'in the solution' ဟု ပြောင်းထားခြင်း ဖြစ်သည်။"},
+          {"id": "ch6_tf_13", "type": "tf", "topic": "General Properties", "question": "13. In general, transition metals corrode readily in the atmosphere.", "answer": "FALSE", "hint": "corrode readily လား၊ do not corrode readily လား?", "explanation": "FALSE ဖြစ်ပါသည်။ ယေဘုယျအားဖြင့် transition metals များသည် လေထုထဲတွင် အလွယ်တကူ တိုက်စားခြင်း **မခံရပါ (do not corrode readily)**။", "memoryHook": "Transition metals = လေထုထဲမှာ အလွယ်တကူ မပျက်စီးဘူး!", "examTrap": "'do not' ကို ဖြုတ်ပြီး မေးထားခြင်း ဖြစ်သည်။"},
+          {"id": "ch6_tf_14", "type": "tf", "topic": "General Properties", "question": "14. In general, transition metals do not corrode readily in the atmosphere.", "answer": "TRUE", "hint": "ပြဋ္ဌာန်းစာအုပ်ထဲက မူရင်းဝါကျအတိုင်း ဟုတ်/မဟုတ် စစ်ဆေးပါ။", "explanation": "TRUE ဖြစ်ပါသည်။", "memoryHook": "နံပါတ် ၁၂၊ ၁၃၊ ၁၄ သုံးပုဒ်ကို ယှဉ်မှတ်ပါ။", "examTrap": "မရှိပါ။"},
+          {"id": "ch6_tf_15", "type": "tf", "topic": "General Properties", "question": "15. Transition elements are significantly more reactive than Group I metals.", "answer": "FALSE", "hint": "Group I နဲ့ Transition metals ဘယ်ဟာက ဓာတ်ပြုမှု ပိုပြင်းထန်သလဲ?", "explanation": "FALSE ဖြစ်ပါသည်။ Transition elements များသည် Group I metals များထက် **significantly less reactive** ဖြစ်ပါသည်။", "memoryHook": "Group I က ဓာတ်ပြုမှုပိုပြင်းတယ် → Transition = Less reactive!", "examTrap": "'less reactive' ကို 'more reactive' ဟု ပြောင်းမေးထားသည်။"},
+          {"id": "ch6_tf_16", "type": "tf", "topic": "General Properties", "question": "16. The properties of transition metals are identical.", "answer": "FALSE", "hint": "identical (ထပ်တူညီ) လား၊ similar (အလားတူ) လား?", "explanation": "FALSE ဖြစ်ပါသည်။ ဂုဏ်သတ္တိများသည် similar ဖြစ်သော်လည်း identical မဟုတ်ပါ။", "memoryHook": "Similar (ဆင်တူသည်) ≠ Identical (ထပ်တူညီသည်)!", "examTrap": "identical ပါလျှင် FALSE ဖြစ်သည်။"},
+          {"id": "
