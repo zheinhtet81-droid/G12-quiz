@@ -1,0 +1,1218 @@
+{
+  "id": "chem_ch6",
+  "subject": "Chemistry",
+  "chapter": "Chapter 6: Transition Elements",
+  "cheatSheet": {
+    "elements3d": [
+      {
+        "z": 21,
+        "sym": "Sc",
+        "name": "Scandium",
+        "config": "[Ar] 4s² 3d¹",
+        "ion": "Sc³⁺ (3d⁰ - colourless)",
+        "note": "First 3d element; fixed +3 oxidation state"
+      },
+      {
+        "z": 22,
+        "sym": "Ti",
+        "name": "Titanium",
+        "config": "[Ar] 4s² 3d²",
+        "ion": "Ti⁴⁺ (3d⁰)",
+        "note": "Roofs, hip bone replacements, eyeglass frames; TiCl₄ for HDPE"
+      },
+      {
+        "z": 23,
+        "sym": "V",
+        "name": "Vanadium",
+        "config": "[Ar] 4s² 3d³",
+        "ion": "V²⁺ to V⁵⁺",
+        "note": "Forms steel alloys with iron; V₂O₅ catalyst"
+      },
+      {
+        "z": 24,
+        "sym": "Cr",
+        "name": "Chromium",
+        "config": "[Ar] 4s¹ 3d⁵",
+        "ion": "Cr³⁺ (3d³)",
+        "note": "Exception (4s¹ 3d⁵ half-filled); stainless steel"
+      },
+      {
+        "z": 25,
+        "sym": "Mn",
+        "name": "Manganese",
+        "config": "[Ar] 4s² 3d⁵",
+        "ion": "Mn²⁺ (3d⁵) to Mn⁷⁺",
+        "note": "Highest oxidation state (+7); railway tracks steel; octane rating"
+      },
+      {
+        "z": 26,
+        "sym": "Fe",
+        "name": "Iron",
+        "config": "[Ar] 4s² 3d⁶",
+        "ion": "Fe²⁺ (3d⁶), Fe³⁺ (3d⁵)",
+        "note": "Ferromagnetic; 8x heavier than Na (1 cm³); treats anemia"
+      },
+      {
+        "z": 27,
+        "sym": "Co",
+        "name": "Cobalt",
+        "config": "[Ar] 4s² 3d⁷",
+        "ion": "Co²⁺ (3d⁷)",
+        "note": "Ferromagnetic; brilliant blue pigment/paint/ink"
+      },
+      {
+        "z": 28,
+        "sym": "Ni",
+        "name": "Nickel",
+        "config": "[Ar] 4s² 3d⁸",
+        "ion": "Ni²⁺ (3d⁸)",
+        "note": "Ferromagnetic; stainless steel; hydrogenation of alkene catalyst; poor reducing agent"
+      },
+      {
+        "z": 29,
+        "sym": "Cu",
+        "name": "Copper",
+        "config": "[Ar] 4s¹ 3d¹⁰",
+        "ion": "Cu⁺ (3d¹⁰), Cu²⁺ (3d⁹)",
+        "note": "Exception (4s¹ 3d¹⁰); brownish-red colour; electrical wire; Wilson's & Menkes disease"
+      },
+      {
+        "z": 30,
+        "sym": "Zn",
+        "name": "Zinc",
+        "config": "[Ar] 4s² 3d¹⁰",
+        "ion": "Zn²⁺ (3d¹⁰ - colourless)",
+        "note": "Lowest melting point in 3d; fixed +2 oxidation state"
+      }
+    ],
+    "keyRules": [
+      "4s orbital သည် outermost ဖြစ်သော်လည်း 3d ထက် စွမ်းအင်အနည်းငယ် နိမ့် (slightly lower in energy) သည် → အရင်ဖြည့်၊ အရင်ထွက်။",
+      "Neutral Atom Config: (n-1)d¹⁻¹⁰ ns¹⁻² | Ion Config: (n-1)d¹⁻¹⁰",
+      "Series အစ-အဆုံး: 3d (Sc–Zn: 21–30) | 4d (Y–Cd) | 5d (La–Hg) | f-block (Lanthanides & Actinides = inner transition)",
+      "Ferromagnetic ၃ မျိုး: Iron (Fe), Cobalt (Co), Nickel (Ni)",
+      "Variable oxidation state မပြသော အတွဲ: Sc (+3) နှင့် Zn (+2)"
+    ]
+  },
+  "questions": [
+    {
+      "id": "ch6_tf_1",
+      "type": "tf",
+      "topic": "The 3d Series Transition Elements",
+      "question": "1. The f-block lanthanide and actinide series are called the outer transition elements.",
+      "answer": "FALSE",
+      "hint": "f-block elements တွေကို outer လို့ခေါ်သလား၊ inner လို့ခေါ်သလား စဉ်းစားကြည့်ပါ။",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Lanthanide နှင့် Actinide series (f-block) များကို **inner transition elements** ဟုခေါ်ပြီး d-block elements များကိုသာ (outer) transition elements ဟုခေါ်ပါသည်။",
+      "memoryHook": "f-block = အတွင်းပိုင်းမှာ ဖြည့်ရလို့ Inner Transition (f = Inside/Inner)!",
+      "examTrap": "စာမေးပွဲတွင် 'outer' နှင့် 'inner' ကို လှည့်မေးတတ်သည်။"
+    },
+    {
+      "id": "ch6_tf_2",
+      "type": "tf",
+      "topic": "The 3d Series Transition Elements",
+      "question": "2. The second series (4d) transition elements run from yttrium through cadmium.",
+      "answer": "TRUE",
+      "hint": "4d series သည် Yttrium (Z=39) မှစပြီး Cadmium (Z=48) တွင် ဆုံးသည်။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ 3d series သည် Sc မှ Zn၊ 4d series သည် Yttrium (Y) မှ Cadmium (Cd)၊ 5d series သည် Lanthanum (La) မှ Mercury (Hg) အထိ ဖြစ်သည်။",
+      "memoryHook": "3d: Sc–Zn | 4d: Y–Cd | 5d: La–Hg (အစနှင့်အဆုံး ဒြပ်စင်အတွဲများကို တွဲမှတ်ပါ)",
+      "examTrap": "4d နှင့် 5d အစ-အဆုံး ဒြပ်စင်များ မမှားစေရန် ဂရုပြုပါ။"
+    },
+    {
+      "id": "ch6_tf_3",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "3. Although the 4s orbital is the outermost orbital, it is slightly higher in energy than the 3d orbitals.",
+      "answer": "FALSE",
+      "hint": "Aufbau principle အရ electron စဖြည့်တဲ့အခါ 4s နဲ့ 3d ဘယ်ဟာကို အရင်ဖြည့်ရသလဲ?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ 4s orbital သည် အပြင်ဘက်ဆုံး (outermost) ဖြစ်သော်လည်း စွမ်းအင်အားဖြင့် 3d orbitals များထက် **အနည်းငယ် နိမ့် (slightly lower in energy)** ပါသည်။ ထို့ကြောင့် 4s ကို အရင်ဖြည့်ရသည်။",
+      "memoryHook": "4s ကို အရင်ဖြည့်ရတယ်ဆိုကတည်းက 4s က စွမ်းအင်ပိုနိမ့် (Lower energy) လို့ပါ!",
+      "examTrap": "higher နှင့် lower စကားလုံး တစ်လုံးတည်း ပြောင်းမေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_4",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "4. The electronic configuration of Ti can be represented using the argon core as [Ar] 4s² 3d².",
+      "answer": "TRUE",
+      "hint": "Titanium (₂₂Ti) တွင် electron စုစုပေါင်း ၂၂ လုံးရှိပြီး [Ar] သည် ၁၈ လုံး ဖြစ်သည်။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ ₂₂Ti ၏ configuration မှာ 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d² ဖြစ်ပြီး Argon core ဖြင့် [Ar] 4s² 3d² ဟု အတိုကောက် ရေးနိုင်သည်။",
+      "memoryHook": "Ti = Atomic No. 22 → 2 နဲ့ 2 နှစ်လုံးပါလို့ 4s² 3d²!",
+      "examTrap": "Cr (24) နှင့် Cu (29) တို့သာ 4s¹ ခြွင်းချက်ဖြစ်ပြီး Ti သည် ပုံမှန်အတိုင်း 4s² 3d² ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_5",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "5. In general, the neutral atoms of most of the transition elements have an essential electronic configuration of (n-1)d¹⁻¹⁰ ns¹⁻².",
+      "answer": "TRUE",
+      "hint": "Transition elements များ၏ general essential electronic configuration ပုံသေနည်းကို စစ်ဆေးပါ။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ Transition elements အများစု၏ neutral atom များတွင် essential electronic configuration မှာ (n-1)d¹⁻¹⁰ ns¹⁻² ဖြစ်သည်။",
+      "memoryHook": "Neutral atom = (n-1)d¹⁻¹⁰ ns¹⁻² | Ion = (n-1)d¹⁻¹⁰ (ns မပါတော့ပါ)",
+      "examTrap": "ns¹⁻² အစား ns² ဟု တစ်မျိုးတည်းရေးထားလျှင် Cr, Cu (ns¹) ကြောင့် မှားနိုင်သည်။"
+    },
+    {
+      "id": "ch6_tf_6",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "6. Essential electronic configuration of ₂₄Cr is 4s² 3d⁴.",
+      "answer": "FALSE",
+      "hint": "Chromium (₂₄Cr) သည် half-filled stability အရ ခြွင်းချက် (exception) ဖြစ်သည်။",
+      "explanation": "FALSE ဖြစ်ပါသည်။ ₂₄Cr သည် 3d orbital တစ်ဝက်ပြည့် (half-filled 3d⁵) တည်ငြိမ်မှု ရရှိရန် 4s မှ electron တစ်လုံး 3d သို့ ကူးပြောင်းသွားသဖြင့် **4s¹ 3d⁵** ဖြစ်သည်။",
+      "memoryHook": "Cr (24) နဲ့ Cu (29) ဟာ 4s¹ ခြွင်းချက်နှစ်ကောင်! (Cr = 4s¹ 3d⁵, Cu = 4s¹ 3d¹⁰)",
+      "examTrap": "စာမေးပွဲတွင် အမေးအများဆုံး ခြွင်းချက်မေးခွန်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_7",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "7. The number of 3d electrons in Mn is five.",
+      "answer": "TRUE",
+      "hint": "Manganese (₂₅Mn) ၏ essential electronic configuration မှာ 4s² 3d⁵ ဖြစ်သည်။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ ₂₅Mn သည် [Ar] 4s² 3d⁵ ဖြစ်သောကြောင့် 3d orbital ထဲတွင် electron ၅ လုံး ရှိပါသည်။",
+      "memoryHook": "Mn = Atomic No. 25 → အဆုံးဂဏန်း 5 ဖြစ်လို့ 3d⁵!",
+      "examTrap": "Mn နှင့် Fe (3d⁶) မမှားပါစေနှင့်။"
+    },
+    {
+      "id": "ch6_tf_8",
+      "type": "tf",
+      "topic": "Electronic Configurations",
+      "question": "8. The transition elements usually lose the electron from the d-orbital first.",
+      "answer": "FALSE",
+      "hint": "Ion ဖြစ်ပေါ်တဲ့အခါ အပြင်ဘက်ဆုံး (outermost) orbital ကနေ အရင်ထွက်ရပါတယ်။ 4s နဲ့ 3d ဘယ်ဟာက အပြင်ဘက်ဆုံးလဲ?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Ion ဖြစ်ပေါ်သောအခါ အပြင်ဘက်ဆုံး (outermost) ဖြစ်သော **s-orbital (4s)** မှ electron ကို အရင်ဆုံး ဆုံးရှုံး (lose) ပြီးမှ 3d မှ ထွက်ပါသည်။",
+      "memoryHook": "ဖြည့်တော့ 4s အရင်ဖြည့်၊ ထွက်တော့လည်း 4s အရင်ထွက် (First in, First out for 4s)!",
+      "examTrap": "d-orbital ဟု လှည့်မေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_9",
+      "type": "tf",
+      "topic": "Electronic Configurations of Ions",
+      "question": "9. The number of 3d electrons in Fe³⁺ is 5.",
+      "answer": "TRUE",
+      "hint": "₂₆Fe သည် [Ar] 4s² 3d⁶ ဖြစ်သည်။ Fe³⁺ ဖြစ်ရန် electron ၃ လုံး ထုတ်ပစ်ပါ။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ ₂₆Fe = [Ar] 4s² 3d⁶ မှ 4s² (၂ လုံး) နှင့် 3d⁶ မှ (၁ လုံး) စုစုပေါင်း ၃ လုံး ထုတ်လိုက်သောအခါ Fe³⁺ = [Ar] 3d⁵ ဖြစ်သွားသဖြင့် 3d electron ၅ လုံး ကျန်ပါသည်။",
+      "memoryHook": "Fe (26) → 26 - 3 = 23 electrons → [Ar](18) + 3d⁵ (5) = 23!",
+      "examTrap": "Fe²⁺ ဆိုလျှင် 3d⁶ ဖြစ်ပြီး Fe³⁺ မှသာ 3d⁵ ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_10",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "10. Transition elements are silvery-white except for copper, which is brownish-red in colour.",
+      "answer": "TRUE",
+      "hint": "Copper (ကြေးနီ) ရဲ့ အရောင်ကို စဉ်းစားကြည့်ပါ။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ 3d transition elements အားလုံးနီးပါးသည် ငွေဖြူရောင် (silvery-white) ရှိကြပြီး Copper (Cu) တစ်ခုတည်းသာ အညိုနီရောင် (brownish-red) ရှိပါသည်။",
+      "memoryHook": "အားလုံး Silvery-white၊ ကြေးနီ (Cu) တစ်ခုတည်း Brownish-red!",
+      "examTrap": "Blank type တွင်လည်း 'copper' ဟု ဖြည့်ခိုင်းလေ့ရှိသည်။"
+    },
+    {
+      "id": "ch6_tf_11",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "11. The colours of all 3d transition elements are silvery-white.",
+      "answer": "FALSE",
+      "hint": "အပေါ်က နံပါတ် ၁၀ ကို ပြန်စဉ်းစားပါ — 'all' (အားလုံး) ဟုတ်ပါသလား?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Copper (Cu) သည် brownish-red အရောင်ရှိသောကြောင့် 'all' (အားလုံး) ငွေဖြူရောင် ဖြစ်သည်ဟု ပြော၍မရပါ။",
+      "memoryHook": "Science မေးခွန်းတွေမှာ 'all' (အားလုံး) ဆိုတဲ့ စကားလုံးပါရင် ခြွင်းချက်ရှိမရှိ အမြဲစစ်ပါ!",
+      "examTrap": "Copper ခြွင်းချက်ကို မေ့သွားလျှင် TRUE ဟု မှားဖြေမိတတ်သည်။"
+    },
+    {
+      "id": "ch6_tf_12",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "12. In general, transition metals do not corrode readily in the solution.",
+      "answer": "FALSE",
+      "hint": "Transition metals တွေ ဘယ်နေရာမှာ အလွယ်တကူ သံချေးမတက်/မတိုက်စား (do not corrode readily) တာလဲ?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ ပြဋ္ဌာန်းစာအုပ်တွင် 'In general, transition metals do not corrode readily **in the atmosphere**' (လေထုထဲတွင်) ဟု ဖော်ပြထားပါသည်။ 'in the solution' မဟုတ်ပါ။",
+      "memoryHook": "Corrode မဖြစ်တာ = in the atmosphere (လေထုထဲမှာ)!",
+      "examTrap": "စာကြောင်းအဆုံးက 'in the atmosphere' ကို 'in the solution' ဟု ပြောင်းထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_13",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "13. In general, transition metals corrode readily in the atmosphere.",
+      "answer": "FALSE",
+      "hint": "Transition metals တွေ လေထုထဲမှာ အလွယ်တကူ တိုက်စားခံရသလား (corrode readily) မခံရဘူးလား (do not corrode)?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ ယေဘုယျအားဖြင့် transition metals များသည် လေထုထဲတွင် အလွယ်တကူ တိုက်စားခြင်း **မခံရပါ (do not corrode readily)**။",
+      "memoryHook": "Transition metals = မာကျောတယ်၊ လေထုထဲမှာ အလွယ်တကူ မပျက်စီးဘူး (do not corrode readily)!",
+      "examTrap": "'do not' ကို ဖြုတ်ပြီး မေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_14",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "14. In general, transition metals do not corrode readily in the atmosphere.",
+      "answer": "TRUE",
+      "hint": "ဒီစာကြောင်းက ပြဋ္ဌာန်းစာအုပ်ထဲက မူရင်းဝါကျအတိုင်း ဟုတ်/မဟုတ် စစ်ဆေးပါ။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ ယေဘုယျအားဖြင့် transition metals များသည် လေထုထဲတွင် အလွယ်တကူ တိုက်စားပျက်စီးခြင်း မရှိပါ။",
+      "memoryHook": "နံပါတ် ၁၂၊ ၁၃၊ ၁၄ သုံးပုဒ်ကို ယှဉ်ကြည့်လိုက်ရင် မူရင်းစာကြောင်းအမှန်ကို လုံးဝစွဲသွားပါလိမ့်မယ်!",
+      "examTrap": "မရှိပါ (စာကြောင်းအမှန် ဖြစ်သည်)။"
+    },
+    {
+      "id": "ch6_tf_15",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "15. Transition elements are significantly more reactive than Group I metals.",
+      "answer": "FALSE",
+      "hint": "Group I (Alkali metals: Na, K) နဲ့ Transition metals (Fe, Cu) ဘယ်ဟာက ဓာတ်ပြုမှု ပိုပြင်းထန်သလဲ?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Transition elements များသည် Group I metals များထက် ဓာတ်ပြုမှု **သိသိသာသာ နည်းပါး (significantly less reactive)** ပါသည်။",
+      "memoryHook": "Sodium (Group I) ရေထဲပစ်ချရင် ပေါက်ကွဲတယ်၊ သံ (Transition) က မပေါက်ကွဲဘူး → Transition = Less reactive!",
+      "examTrap": "'less reactive' ကို 'more reactive' ဟု ပြောင်းမေးထားသည်။"
+    },
+    {
+      "id": "ch6_tf_16",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "16. The properties of transition metals are identical.",
+      "answer": "FALSE",
+      "hint": "Transition metals တွေရဲ့ ဂုဏ်သတ္တိတွေက ထပ်တူညီ (identical) တာလား၊ အလားတူ (similar) တာလား?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Transition metals များ၏ ဂုဏ်သတ္တိများသည် တစ်ခုနှင့်တစ်ခု အလားတူ (similar) ကြသော်လည်း လုံးဝ ထပ်တူညီခြင်း (identical) မရှိပါ။",
+      "memoryHook": "Similar (ဆင်တူသည်) ≠ Identical (ထပ်တူညီသည်)!",
+      "examTrap": "identical ဆိုသော စကားလုံးပါလျှင် FALSE ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_17",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "17. The general physical and chemical properties of 3d series transition elements are very similar to those of alkali metals.",
+      "answer": "FALSE",
+      "hint": "3d series အချင်းချင်း (to each other) တူတာလား၊ alkali metals တွေနဲ့ တူတာလား?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ 3d series transition elements များ၏ ရုပ်ဂုဏ်သတ္တိနှင့် ဓာတ်ဂုဏ်သတ္တိများသည် **အချင်းချင်း (to each other)** အလွန်ဆင်တူကြခြင်း ဖြစ်ပြီး alkali metals များနှင့် မတူပါ။",
+      "memoryHook": "Transition elements များသည် 'to each other' (အချင်းချင်း) သာ ဆင်တူသည်။",
+      "examTrap": "to each other အစား to those of alkali metals ဟု လှည့်ထားသည်။"
+    },
+    {
+      "id": "ch6_tf_18",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "18. One cubic centimetre (1 cm³) cube of iron is eight times heavier than a 1 dm³ cube of sodium.",
+      "answer": "FALSE",
+      "hint": "ထုထည် (Volume) ယူနစ်ကို သေချာကြည့်ပါ — 1 cm³ နဲ့ 1 dm³ ယှဉ်ထားပါသလား?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ 1 cm³ cube of iron သည် **1 cm³** cube of sodium ထက် ၈ ဆ ပိုလေးခြင်း ဖြစ်ပါသည်။ (1 dm³ = 1000 cm³ ဖြစ်နေ၍ မှားပါသည်)။",
+      "memoryHook": "နှစ်ဖက်စလုံး 1 cm³ တူမှ 8 times ပိုလေးမှာပါ!",
+      "examTrap": "ယူနစ်ကို cm³ အစား dm³ ဟု မျက်စိလှည့်စားထားသော မေးခွန်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_19",
+      "type": "tf",
+      "topic": "General Properties",
+      "question": "19. The 3d series transition elements have low melting points and boiling points.",
+      "answer": "FALSE",
+      "hint": "သံ (Iron) လို သတ္တုတွေက အရည်ပျော်မှတ် နိမ့်သလား၊ မြင့်သလား?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ 3d series transition elements များတွင် ခိုင်မာသော metallic bonding ကြောင့် အရည်ပျော်မှတ်နှင့် ဆူမှတ် **မြင့်မား (high melting points and boiling points)** ပါသည်။",
+      "memoryHook": "Transition metals = Hard, High density, High melting & boiling points!",
+      "examTrap": "low နှင့် high ပြောင်းမေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_20",
+      "type": "tf",
+      "topic": "Characteristics",
+      "question": "20. The highest oxidation state is +5 for manganese (₂₅Mn).",
+      "answer": "FALSE",
+      "hint": "3d series ထဲမှာ oxidation state အမြင့်ဆုံးပြနိုင်တဲ့ ဒြပ်စင်က Mn ဖြစ်ပြီး ဘယ်လောက်အထိ ပြနိုင်သလဲ?",
+      "explanation": "FALSE ဖြစ်ပါသည်။ Manganese (₂₅Mn) သည် 4s² 3d⁵ ရှိသောကြောင့် electron ၇ လုံးလုံး ပါဝင်နိုင်ပြီး အမြင့်ဆုံး oxidation state မှာ **+7** ဖြစ်ပါသည်။",
+      "memoryHook": "Mn (4s² 3d⁵) → 2 + 5 = +7 (3d series မှာ အမြင့်ဆုံး oxidation state)!",
+      "examTrap": "+5 မဟုတ်ပါ၊ +7 ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_21",
+      "type": "tf",
+      "topic": "Characteristics",
+      "question": "21. Nickel(II) ion is a poor reducing agent.",
+      "answer": "TRUE",
+      "hint": "Ni²⁺ ion ရဲ့ reducing agent ဂုဏ်သတ္တိကို စစ်ဆေးပါ။",
+      "explanation": "TRUE ဖြစ်ပါသည်။ Ni²⁺ ion သည် electron ထပ်မံဆုံးရှုံးရန် ခက်ခဲသောကြောင့် အားနည်းသော reducing agent (poor reducing agent) ဖြစ်ပါသည်။",
+      "memoryHook": "Ni²⁺ = Poor reducing agent (တည်ငြိမ်တဲ့ +2 အခြေအနေမှာ ရှိနေလို့ပါ)",
+      "examTrap": "good reducing agent ဟု ပြောင်းမေးလျှင် FALSE ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_22",
+      "type": "tf",
+      "topic": "Characteristics",
+      "question": "22. The transition elements usually form coloured compounds and ions.",
+      "answer": "TRUE",
+      "hint": "d-d electron transition ကြောင့် transition compounds တွေမှာ အရောင်ရှိပါသလား?",
+      "explanation": "TRUE ဖြစ်ပါသည်။ Incomplete 3d orbitals ရှိသော transition elements များသည် ယေဘုယျအားဖြင့် အရောင်ရှိသော ဒြပ်ပေါင်းများနှင့် အိုင်းယွန်းများ (coloured compounds and ions) ကို ဖြစ်ပေါ်စေပါသည်။",
+      "memoryHook": "Transition metals = အရောင်စုံ (Coloured) ဒြပ်ပေါင်းများ ဖန်တီးသူ!",
+      "examTrap": "Sc³⁺ နှင့် Zn²⁺ ကဲ့သို့ empty/full 3d များသာ colourless ဖြစ်ပြီး ယေဘုယျအားဖြင့် coloured ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_tf_23",
+      "type": "tf",
+      "topic": "Characteristics",
+      "question": "23. Transition metals are widely used at the industrial level due to their catalytic properties.",
+      "answer": "TRUE",
+      "hint": "ဓာတ်ကူပစ္စည်း (catalyst) ဂုဏ်သတ္တိကြောင့် စက်မှုလုပ်ငန်းတွေမှာ ကျယ်ကျယ်ပြန့်ပြန့် သုံးပါသလား?",
+      "explanation": "TRUE ဖြစ်ပါသည်။ Variable oxidation states များရှိခြင်းနှင့် မျက်နှာပြင်ပေါ်တွင် ဓာတ်ပြုပစ္စည်းများကို စုပ်ယူနိုင်ခြင်းကြောင့် စက်မှုလုပ်ငန်းများတွင် ဓာတ်ကူပစ္စည်းများ (catalysts) အဖြစ် ကျယ်ကျယ်ပြန့်ပြန့် အသုံးပြုကြသည်။",
+      "memoryHook": "Transition metals = Best Industrial Catalysts (ဥပမာ- Fe, Ni, V₂O₅)",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_tf_24",
+      "type": "tf",
+      "topic": "Characteristics",
+      "question": "24. Many transition elements and their compounds act as good catalysts for specific reactions.",
+      "answer": "TRUE",
+      "hint": "Transition elements များနှင့် ၎င်းတို့၏ ဒြပ်ပေါင်းများသည် ကောင်းမွန်သော ဓာတ်ကူပစ္စည်းများ ဖြစ်ပါသလား?",
+      "explanation": "TRUE ဖြစ်ပါသည်။ ဥပမာ Haber process တွင် Fe၊ Contact process တွင် V₂O₅၊ Hydrogenation of alkene တွင် Ni စသည်ဖြင့် ကောင်းမွန်သော catalyst များအဖြစ် လုပ်ဆောင်ကြသည်။",
+      "memoryHook": "Elements (Fe, Ni) ရော Compounds (V₂O₅, MnO₂) ပါ Catalyst ကောင်းများ ဖြစ်သည်။",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_tf_25",
+      "type": "tf",
+      "topic": "Uses of 3d Series",
+      "question": "25. Transition metals and their compounds are often known as everyday metals.",
+      "answer": "TRUE",
+      "hint": "ကျွန်တော်တို့ နေ့စဉ်ဘဝမှာ အသုံးပြုနေရတဲ့ သတ္တုတွေ (iron, copper, etc.) မို့လို့ ဘယ်လိုခေါ်သလဲ?",
+      "explanation": "TRUE ဖြစ်ပါသည်။ နေ့စဉ်လူနေမှုဘဝနှင့် စက်မှုလုပ်ငန်းများတွင် နေရာတိုင်း၌ အသုံးပြုနေရသောကြောင့် 'everyday metals' ဟု လူသိများပါသည်။",
+      "memoryHook": "Transition metals = Everyday metals (နေ့စဉ်သုံး သတ္တုများ)!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_tf_26",
+      "type": "tf",
+      "topic": "Uses of 3d Series",
+      "question": "26. Manganese is mainly used in alloy.",
+      "answer": "TRUE",
+      "hint": "Manganese (Mn) ကို သံမဏိသတ္တုစပ် (alloy) တွေမှာ အဓိက သုံးပါသလား?",
+      "explanation": "TRUE ဖြစ်ပါသည်။ Manganese ကို မီးရထားသံလမ်းများကဲ့သို့ အလွန်ခိုင်မာသော မန်းဂနိစ်သံမဏိ (manganese steel alloy) ပြုလုပ်ရာတွင် အဓိက အသုံးပြုပါသည်။",
+      "memoryHook": "Manganese = Alloy (Railway tracks သံလမ်းသံမဏိ)!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_tf_27",
+      "type": "tf",
+      "topic": "Uses of 3d Series",
+      "question": "27. Nickel is used to treat or prevent anemia.",
+      "answer": "FALSE",
+      "hint": "သွေးအားနည်းရောဂါ (anemia) ကို ကုသ/ကာကွယ်ဖို့ ဘယ်သတ္တုကို သုံးသလဲ? (သွေးနီဥထဲမှာ ဘာပါလဲ?)",
+      "explanation": "FALSE ဖြစ်ပါသည်။ သွေးအားနည်းရောဂါ (anemia) ကို ကုသရန် သို့မဟုတ် ကာကွယ်ရန် **Iron (Fe)** ကို အသုံးပြုပါသည်။ Nickel မဟုတ်ပါ။",
+      "memoryHook": "Anemia (သွေးအားနည်း) = Iron (သံဓာတ်)!",
+      "examTrap": "Iron အစား Nickel ဟု လှည့်မေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_bl_1",
+      "type": "blank",
+      "topic": "The First Series 3d Transition Elements",
+      "question": "1. All the transition elements in 3d series have quite similar radii, which accounts for their ability to blend together to -------- form.",
+      "answer": "alloy",
+      "hint": "အရွယ်အစား (atomic radii) ဆင်တူကြလို့ သတ္တုအချင်းချင်း ရောစပ်ပြီး ဘာဖွဲ့စည်းနိုင်သလဲ? (a နဲ့ စပါတယ်)",
+      "explanation": "အဖြေမှန်မှာ **alloy** ဖြစ်ပါသည်။ Atomic radii များ အလွန်ဆင်တူသောကြောင့် သတ္တုတစ်မျိုး၏ crystal lattice ထဲသို့ အခြားသတ္တုအက်တမ်များ အလွယ်တကူ အစားထိုးဝင်ရောက်ပြီး သတ္တုစပ် (alloy) များ ဖြစ်ပေါ်နိုင်သည်။",
+      "memoryHook": "Similar atomic radii → Blend together → Form **alloy**!",
+      "examTrap": "စာလုံးပေါင်း alloy ကို မှန်အောင် ရေးပါ။"
+    },
+    {
+      "id": "ch6_bl_2",
+      "type": "blank",
+      "topic": "The First Series 3d Transition Elements",
+      "question": "2. The first ionization energies (IE) of scandium to copper -------- only slightly as the positive charge on the nucleus increases.",
+      "answer": "increase",
+      "hint": "Nucleus ပေါ်က positive charge များလာတာနဲ့အမျှ IE တန်ဖိုးက အနည်းငယ် တိုးလာသလား၊ လျော့သွားသလား?",
+      "explanation": "အဖြေမှန်မှာ **increase** ဖြစ်ပါသည်။ Nucleus ရှိ positive charge များလာသော်လည်း အတွင်းဘက် 3d electrons များ၏ shielding effect ကြောင့် first ionization energy သည် အနည်းငယ်သာ တိုးလာ (increase only slightly) ပါသည်။",
+      "memoryHook": "Positive charge များလာ → ဆွဲအားပိုများ → IE အနည်းငယ် **increase**!",
+      "examTrap": "decrease နှင့် မမှားပါစေနှင့်။"
+    },
+    {
+      "id": "ch6_bl_3",
+      "type": "blank",
+      "topic": "Electronic Configurations",
+      "question": "3. In the transition elements, the -------- orbital is the outermost orbital.",
+      "answer": "4s",
+      "hint": "3d series transition elements တွေမှာ အပြင်ဘက်ဆုံး (outermost) orbital က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **4s** ဖြစ်ပါသည်။ Principal quantum number n=4 ဖြစ်သောကြောင့် 4s orbital သည် 3d ထက် အပြင်ဘက်တွင် ရှိပါသည်။",
+      "memoryHook": "n=4 > n=3 ဖြစ်လို့ **4s** သည် outermost orbital ဖြစ်သည်။",
+      "examTrap": "3d ဟု မှားမဖြေမိစေရန် သတိပြုပါ။"
+    },
+    {
+      "id": "ch6_bl_4",
+      "type": "blank",
+      "topic": "Electronic Configurations",
+      "question": "4. In general, the ions of transition elements have an electronic configuration of --------.",
+      "answer": "(n-1)d¹⁻¹⁰",
+      "hint": "Neutral atom က (n-1)d¹⁻¹⁰ ns¹⁻² ဖြစ်ပြီး ion ဖြစ်သွားရင် ns ပျောက်သွားပါတယ်။ ဘာကျန်ခဲ့သလဲ?",
+      "explanation": "အဖြေမှန်မှာ **(n-1)d¹⁻¹⁰** ဖြစ်ပါသည်။ Ion ဖြစ်ပေါ်သောအခါ အပြင်ဘက်ဆုံး ns orbital မှ electron များ အရင်ထွက်သွားသောကြောင့် (n-1)d¹⁻¹⁰ သာ ကျန်ရှိပါသည်။",
+      "memoryHook": "Atom = (n-1)d¹⁻¹⁰ ns¹⁻² | Ion = **(n-1)d¹⁻¹⁰** (ns ပြုတ်သွားပြီ)",
+      "examTrap": "မေးခွန်းတွင် 'neutral atoms' ဟု မေးလျှင် ns¹⁻² ပါရမည်၊ 'ions' ဟု မေးလျှင် ns မပါရပါ။"
+    },
+    {
+      "id": "ch6_bl_5",
+      "type": "blank",
+      "topic": "Electronic Configurations",
+      "question": "5. The argon core shortened electronic configuration of ₂₁Sc represents --------.",
+      "answer": "[Ar] 4s² 3d¹",
+      "hint": "Scandium (Z=21) မှာ Argon (18) အပြင် electron ၃ လုံး ပိုပါတယ်။ 4s နဲ့ 3d ထဲ ဘယ်လိုထည့်မလဲ?",
+      "explanation": "အဖြေမှန်မှာ **[Ar] 4s² 3d¹** ဖြစ်ပါသည်။ ₂₁Sc = 18 + 2 + 1 = 21 electrons ဖြစ်သည်။",
+      "memoryHook": "Sc = 21 → [Ar](18) + 4s² + 3d¹!",
+      "examTrap": "[Ar] ကွင်းစကွင်းပိတ်နှင့် 4s², 3d¹ တို့ကို တိကျစွာ ရေးပါ။"
+    },
+    {
+      "id": "ch6_bl_6",
+      "type": "blank",
+      "topic": "Electronic Configurations",
+      "question": "6. Copper is considered a transition element because the Cu²⁺ ion has -------- 3d orbitals.",
+      "answer": "incomplete",
+      "hint": "Cu²⁺ ion မှာ 3d⁹ ဖြစ်နေတဲ့အတွက် 3d orbitals တွေက ပြည့်နေသလား၊ မပြည့်သေးဘူးလား?",
+      "explanation": "အဖြေမှန်မှာ **incomplete** (သို့မဟုတ် partially filled) ဖြစ်ပါသည်။ Cu atom သည် [Ar] 4s¹ 3d¹⁰ ဖြစ်သော်လည်း Cu²⁺ ion တွင် [Ar] 3d⁹ ဖြစ်ပြီး incomplete 3d orbitals ရှိသောကြောင့် transition element အဖြစ် သတ်မှတ်သည်။",
+      "memoryHook": "Transition element သတ်မှတ်ချက် = **incomplete** d orbitals ရှိရမည်!",
+      "examTrap": "အဖြေစာအုပ်အတိုင်း 'incomplete' ဟု ရေးပါ။"
+    },
+    {
+      "id": "ch6_bl_7",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "7. The 3d transition elements are silvery-white except for --------, which is brownish-red in colour.",
+      "answer": "copper",
+      "hint": "Brownish-red (အညိုနီရောင်) ရှိတဲ့ တစ်ခုတည်းသော 3d transition element မှာ ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **copper** (Cu) ဖြစ်ပါသည်။",
+      "memoryHook": "Brownish-red = **copper**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_8",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "8. The transition elements have a -------- density.",
+      "answer": "high",
+      "hint": "Transition metals တွေရဲ့ သိပ်သည်းဆ (density) က မြင့်သလား၊ နိမ့်သလား?",
+      "explanation": "အဖြေမှန်မှာ **high** ဖြစ်ပါသည်။ Atomic radii သေးငယ်ပြီး atomic mass ကြီးမားသောကြောင့် သိပ်သည်းဆ မြင့်မား (high density) ပါသည်။",
+      "memoryHook": "သံတုံးက လေးတယ် → **high** density!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_9",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "9. One cubic centimetre (1 cm³) cube of iron is -------- times heavier than a 1 cm³ cube of sodium.",
+      "answer": "8 / eight",
+      "hint": "Iron က Sodium ထက် ဘယ်နှဆ ပိုလေးသလဲ? (ဂဏန်းတစ်လုံးပါ)",
+      "explanation": "အဖြေမှန်မှာ **8** (သို့မဟုတ် **eight**) ဖြစ်ပါသည်။ Iron ၏ density သည် 7.87 g/cm³ ခန့်ရှိပြီး Sodium သည် 0.97 g/cm³ ခန့်သာ ရှိသောကြောင့် ၈ ဆခန့် ပိုလေးပါသည်။",
+      "memoryHook": "Iron vs Sodium (1 cm³) = **8** times heavier!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_10",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "10. Iron combined with non-metal carbon produces an -------- called steel.",
+      "answer": "alloy",
+      "hint": "သံ (Iron) နဲ့ ကာဗွန် (Carbon) ပေါင်းစပ်ပြီး ရလာတဲ့ သံမဏိ (steel) ဟာ ဘာအမျိုးအစားလဲ?",
+      "explanation": "အဖြေမှန်မှာ **alloy** ဖြစ်ပါသည်။",
+      "memoryHook": "Iron + Carbon → **alloy** called steel!",
+      "examTrap": "နံပါတ် ၁၀ နှင့် ၁၁ သည် စာကြောင်းတစ်ကြောင်းတည်းကို ကွက်လပ်နေရာ ပြောင်းမေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_bl_11",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "11. Iron combined with non-metal carbon produces an alloy called --------.",
+      "answer": "steel",
+      "hint": "Iron နဲ့ Carbon ပေါင်းစပ်ထားတဲ့ alloy နာမည်က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **steel** (သံမဏိ) ဖြစ်ပါသည်။",
+      "memoryHook": "Iron + Carbon alloy = **steel**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_12",
+      "type": "blank",
+      "topic": "General Properties",
+      "question": "12. Most transition elements can form -------- ions.",
+      "answer": "complex",
+      "hint": "Transition metals တွေက ligands တွေနဲ့ ပေါင်းပြီး ဘယ်လို ions တွေ ဖွဲ့စည်းနိုင်သလဲ? (c နဲ့ စပါတယ်)",
+      "explanation": "အဖြေမှန်မှာ **complex** ဖြစ်ပါသည်။ ဥပမာ [Fe(CN)₆]⁴⁻, [Cu(NH₃)₄]²⁺ ကဲ့သို့သော complex ions များကို ဖွဲ့စည်းနိုင်သည်။",
+      "memoryHook": "Transition elements form **complex** ions (ရှုပ်ထွေးအိုင်းယွန်းများ)!",
+      "examTrap": "coloured နှင့် မရောပါစေနှင့် — 'form complex ions' ဟု တွဲမှတ်ပါ။"
+    },
+    {
+      "id": "ch6_bl_13",
+      "type": "blank",
+      "topic": "Characteristics",
+      "question": "13. Transition elements exhibit -------- oxidation states.",
+      "answer": "variable",
+      "hint": "Oxidation state တစ်မျိုးတည်း မဟုတ်ဘဲ အမျိုးမျိုး (ဥပမာ Fe²⁺, Fe³⁺) ပြနိုင်တာကို ဘယ်လိုခေါ်သလဲ?",
+      "explanation": "အဖြေမှန်မှာ **variable** ဖြစ်ပါသည်။ 4s နှင့် 3d orbitals များ စွမ်းအင်နီးကပ်နေသောကြောင့် variable oxidation states (ပြောင်းလဲနိုင်သော oxidation state များ) ကို ပြသနိုင်သည်။",
+      "memoryHook": "Fe²⁺, Fe³⁺ / Mn²⁺ to Mn⁷⁺ → **variable** oxidation states!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_14",
+      "type": "blank",
+      "topic": "Characteristics",
+      "question": "14. Sc³⁺ ion is colourless because Sc³⁺ ion has completely -------- d orbital.",
+      "answer": "empty",
+      "hint": "₂₁Sc မှာ electron ၂၁ လုံးရှိပြီး ၃ လုံးထွက်သွားရင် ၁၈ လုံး ([Ar]) ပဲ ကျန်ပါတယ်။ 3d orbital ထဲမှာ electron ရှိသေးလား?",
+      "explanation": "အဖြေမှန်မှာ **empty** ဖြစ်ပါသည်။ Sc³⁺ = [Ar] 3d⁰ ဖြစ်သောကြောင့် 3d orbital သည် လုံးဝ ဗလာ (completely empty) ဖြစ်နေ၍ အရောင်မဲ့ (colourless) ဖြစ်သည်။",
+      "memoryHook": "Sc³⁺ = 3d⁰ (completely **empty**) | Zn²⁺ = 3d¹⁰ (completely full) → နှစ်ခုလုံး Colourless!",
+      "examTrap": "Zn²⁺ မေးလျှင် 'full / filled' ဖြေရမည်ဖြစ်ပြီး Sc³⁺ မေးလျှင် 'empty' ဖြေရမည်။"
+    },
+    {
+      "id": "ch6_bl_15",
+      "type": "blank",
+      "topic": "Characteristics",
+      "question": "15. Iron, cobalt, and -------- are ferromagnetic substances.",
+      "answer": "nickel / Ni",
+      "hint": "သံလိုက်စွဲအား အလွန်ကောင်းတဲ့ သတ္တု ၃ မျိုး (Fe, Co နှင့် နောက်တစ်ခု) က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **nickel** (Ni) ဖြစ်ပါသည်။ Iron (Fe), Cobalt (Co) နှင့် Nickel (Ni) တို့သည် ferromagnetic substances များ ဖြစ်ကြသည်။",
+      "memoryHook": "သံလိုက်စွဲတဲ့ ညီနောင်သုံးဖော် = **Fe, Co, Ni** (Iron, Cobalt, Nickel)!",
+      "examTrap": "စာလုံးပေါင်း nickel ကို မှန်အောင် ရေးပါ။"
+    },
+    {
+      "id": "ch6_bl_16",
+      "type": "blank",
+      "topic": "Characteristics",
+      "question": "16. Titanium(IV) chloride is used for the manufacturing of high-density -------- in industries.",
+      "answer": "polyethene / polyethylene",
+      "hint": "Ziegler-Natta catalyst (TiCl₄) ကို ပလတ်စတစ်တစ်မျိုး ထုတ်လုပ်ရာမှာ သုံးပါတယ်။ ဘာပလတ်စတစ်လဲ?",
+      "explanation": "အဖြေမှန်မှာ **polyethene** (သို့မဟုတ် **polyethylene**) ဖြစ်ပါသည်။",
+      "memoryHook": "TiCl₄ → High-density **polyethene** (HDPE)!",
+      "examTrap": "နံပါတ် ၁၆ နှင့် ၁၇ သည် တစ်ကြောင်းတည်းကို ရှေ့နောက်ပြောင်းမေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_bl_17",
+      "type": "blank",
+      "topic": "Characteristics",
+      "question": "17. -------- is used for the manufacturing of high-density polyethene in industries.",
+      "answer": "Titanium(IV) chloride (TiCl₄)",
+      "hint": "High-density polyethene ထုတ်လုပ်ရာမှာ သုံးတဲ့ Titanium ဒြပ်ပေါင်း နာမည်က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Titanium(IV) chloride** (သို့မဟုတ် **TiCl₄**) ဖြစ်ပါသည်။",
+      "memoryHook": "High-density polyethene catalyst = **Titanium(IV) chloride (TiCl₄)**!",
+      "examTrap": "Roman numeral (IV) ကို မမေ့ပါနှင့်။"
+    },
+    {
+      "id": "ch6_bl_18",
+      "type": "blank",
+      "topic": "Uses in Building Material",
+      "question": "18. -------- is primarily used in the production of stainless steel.",
+      "answer": "Nickel / Ni / Cr / Chromium",
+      "hint": "သံမဏိ (stainless steel) ထုတ်လုပ်ရာမှာ အဓိကသုံးတဲ့ သတ္တု (Nickel သို့မဟုတ် Chromium) ကို ရေးပါ။",
+      "explanation": "အဖြေမှန်မှာ **Nickel** (Ni) သို့မဟုတ် **Chromium** (Cr) ဖြစ်ပါသည်။ (အဖြေစာအုပ်တွင် Nickel / Ni / Cr / Chromium ဟု ပေးထားသည်)။",
+      "memoryHook": "Stainless steel = Fe + **Cr** + **Ni**!",
+      "examTrap": "Nickel သို့မဟုတ် Chromium ကြိုက်ရာတစ်ခု ရေးနိုင်သော်လည်း ပြဋ္ဌာန်းစာအုပ်အတိုင်း Nickel ကို ဦးစားပေးမှတ်ပါ။"
+    },
+    {
+      "id": "ch6_bl_19",
+      "type": "blank",
+      "topic": "Uses in Building Material",
+      "question": "19. -------- is used for roofs-flooring and ceiling decoration in buildings.",
+      "answer": "Titanium / Ti",
+      "hint": "အဆောက်အဦတွေရဲ့ အမိုး၊ ကြမ်းခင်းနဲ့ မျက်နှာကြက် အလှဆင်ရာမှာ သုံးတဲ့ သတ္တုက ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Titanium** (Ti) ဖြစ်ပါသည်။ ပေါ့ပါးပြီး သံချေးမတက်သောကြောင့် အဆောက်အဦ အလှဆင်ရာတွင် သုံးသည်။",
+      "memoryHook": "Roofs, flooring & ceiling decoration = **Titanium**!",
+      "examTrap": "နံပါတ် ၁၉ နှင့် ၂၀ နှစ်ခုလုံး၏ အဖြေမှာ Titanium ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_bl_20",
+      "type": "blank",
+      "topic": "Uses in Building Material",
+      "question": "20. -------- is an integral part of modern construction because it is highly corrosion-resistant.",
+      "answer": "Titanium / Ti",
+      "hint": "သံချေးတက်မှုကို အလွန်ခံနိုင်ရည်ရှိ (highly corrosion-resistant) လို့ ခေတ်မီဆောက်လုပ်ရေးမှာ မပါမဖြစ် သုံးတာ ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Titanium** (Ti) ဖြစ်ပါသည်။",
+      "memoryHook": "Corrosion-resistant + Modern construction + Hip bone replacement = **Titanium**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_21",
+      "type": "blank",
+      "topic": "Uses in Building Material",
+      "question": "21. -------- steel is extremely strong and is used for railway tracks.",
+      "answer": "Manganese / Mn",
+      "hint": "မီးရထားသံလမ်း (railway tracks) တွေမှာ သုံးတဲ့ အလွန်ခိုင်မာတဲ့ သံမဏိအမျိုးအစားက ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Manganese** (Mn) ဖြစ်ပါသည်။",
+      "memoryHook": "Railway tracks (မီးရထားသံလမ်း) = **Manganese** steel!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_22",
+      "type": "blank",
+      "topic": "Uses in Industry",
+      "question": "22. Vanadium is used to form alloys of steel with --------.",
+      "answer": "iron",
+      "hint": "Steel (သံမဏိ) ဆိုကတည်းက Vanadium ကို ဘယ်သတ္တုနဲ့ ရောစပ်တာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **iron** ဖြစ်ပါသည်။ Vanadium ကို iron နှင့် ရောစပ်ပြီး အလွန်ခိုင်မာသော ferrovanadium / vanadium steel alloy များ ပြုလုပ်သည်။",
+      "memoryHook": "Vanadium + **iron** → Steel alloy!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_23",
+      "type": "blank",
+      "topic": "Uses in Industry",
+      "question": "23. -------- ion has brilliant blue colour used as paint, ink, and pigments.",
+      "answer": "Cobalt / Co",
+      "hint": "တောက်ပတဲ့ အပြာရောင် (brilliant blue colour) ရှိပြီး ဆေးခြယ်ရာမှာ သုံးတဲ့ ion က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Cobalt** (Co) ဖြစ်ပါသည်။ Cobalt blue သည် နာမည်ကျော် အပြာရောင်ခြယ်ပစ္စည်း ဖြစ်သည်။",
+      "memoryHook": "**Cobalt** = Brilliant **blue** (C နဲ့ B တွဲမှတ်ပါ — Cobalt Blue)!",
+      "examTrap": "နံပါတ် ၂၃ နှင့် ၂၄ ကို အပြန်အလှန် မေးထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_bl_24",
+      "type": "blank",
+      "topic": "Uses in Industry",
+      "question": "24. Cobalt ion has brilliant -------- colour used as paint, ink, and pigments.",
+      "answer": "blue",
+      "hint": "Cobalt ion ရဲ့ အရောင်က ဘာအရောင်လဲ?",
+      "explanation": "အဖြေမှန်မှာ **blue** ဖြစ်ပါသည်။",
+      "memoryHook": "Cobalt blue!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_25",
+      "type": "blank",
+      "topic": "Uses in Industry",
+      "question": "25. -------- is a good conductor of electricity and it is used for electrical wire, circuit boards, water pipes, and industrial machinery.",
+      "answer": "Copper / Cu",
+      "hint": "လျှပ်စစ်ဝိုင်ယာကြိုး (electrical wire) တွေမှာ အဓိကသုံးတဲ့ သတ္တုက ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Copper** (Cu) ဖြစ်ပါသည်။",
+      "memoryHook": "Electrical wire & water pipes = **Copper**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_26",
+      "type": "blank",
+      "topic": "Uses in Medical Field",
+      "question": "26. Iron and -------- are essential metals used in modern medicine.",
+      "answer": "copper / Cu",
+      "hint": "ခေတ်မီဆေးပညာ (modern medicine) မှာ မရှိမဖြစ်သုံးတဲ့ သတ္တု ၂ မျိုးက Iron နဲ့ နောက်တစ်ခု ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **copper** (Cu) ဖြစ်ပါသည်။ Iron နှင့် Copper တို့သည် ခေတ်မီဆေးပညာတွင် မရှိမဖြစ် အသုံးပြုသော သတ္တုများ ဖြစ်ကြသည်။",
+      "memoryHook": "Modern medicine = Iron + **copper**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_27",
+      "type": "blank",
+      "topic": "Uses in Medical Field",
+      "question": "27. -------- is used to treat or prevent anemia.",
+      "answer": "Iron / Fe",
+      "hint": "သွေးအားနည်းရောဂါ (anemia) ကုသဖို့ ဘာသတ္တုဓာတ် လိုအပ်သလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Iron** (Fe) ဖြစ်ပါသည်။",
+      "memoryHook": "Anemia = **Iron**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_bl_28",
+      "type": "blank",
+      "topic": "Uses in Medical Field",
+      "question": "28. Copper has been used to treat -------- disease and Menkes disease.",
+      "answer": "Wilson's",
+      "hint": "Copper ကို Menkes disease နဲ့ နောက်ထပ် W နဲ့စတဲ့ ဘယ်ရောဂါကို ကုသရာမှာ သုံးသလဲ?",
+      "explanation": "အဖြေမှန်မှာ **Wilson's** ဖြစ်ပါသည်။ (Wilson's disease နှင့် Menkes disease နှစ်မျိုးလုံးသည် ခန္ဓာကိုယ်တွင်း copper ဇီဝဖြစ်စဉ်ဆိုင်ရာ ရောဂါများ ဖြစ်ကြသည်)။",
+      "memoryHook": "Copper medical uses = **Wilson's** disease & Menkes disease!",
+      "examTrap": "Apostrophe 's' (Wilson's) ပါအောင် ရေးပါ။"
+    },
+    {
+      "id": "ch6_mc_1",
+      "type": "mcq",
+      "topic": "The 3d Series Transition Elements",
+      "question": "1. Yttrium and cadmium are -------- transition elements.",
+      "options": [
+        "A. s-block",
+        "B. f-block",
+        "C. p-block",
+        "D. d-block"
+      ],
+      "answer": "D",
+      "hint": "Yttrium (Z=39) မှ Cadmium (Z=48) အထိသည် ဒုတိယတန်း (4d series) transition elements များ ဖြစ်ကြသည်။",
+      "explanation": "အဖြေမှန်မှာ **D. d-block** ဖြစ်ပါသည်။ 3d, 4d, 5d series transition elements အားလုံးသည် d-block ထဲတွင် ပါဝင်ပါသည်။",
+      "memoryHook": "3d, 4d (Y–Cd), 5d = အားလုံး **d-block**!",
+      "examTrap": "f-block သည် inner transition elements (Lanthanides & Actinides) ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_2",
+      "type": "mcq",
+      "topic": "The 3d Series Transition Elements",
+      "question": "2. The first row of the transition elements is in the -------- row of the Periodic Table.",
+      "options": [
+        "A. first",
+        "B. second",
+        "C. third",
+        "D. fourth"
+      ],
+      "answer": "D",
+      "hint": "3d series (Scandium, Z=21) သည် Periodic Table ၏ အပေါ်ဆုံးမှ ရေတွက်လျှင် ဘယ်နှခုမြောက် အတန်း (Period) တွင် ရှိသနည်း?",
+      "explanation": "အဖြေမှန်မှာ **D. fourth** (Period 4) ဖြစ်ပါသည်။ Period 1 (H, He), Period 2 (Li–Ne), Period 3 (Na–Ar) တို့တွင် transition elements မရှိဘဲ Period 4 (fourth row) မှ စတင်ပါသည်။",
+      "memoryHook": "3d series ဖြစ်ပေမယ့် outermost orbital က 4s ဖြစ်လို့ **fourth** row (Period 4) မှာ ရှိပါတယ်!",
+      "examTrap": "3d ကို ကြည့်ပြီး third ဟု မှားရွေးတတ်သည်။"
+    },
+    {
+      "id": "ch6_mc_3",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "3. In the first series transition metal elements, the -------- orbital is the outermost orbital.",
+      "options": [
+        "A. 3d",
+        "B. 4p",
+        "C. 3p",
+        "D. 4s"
+      ],
+      "answer": "D",
+      "hint": "Sc မှ Zn အထိ electron configuration တွင် နျူကလိယနှင့် အဝေးဆုံး (outermost) orbital မှာ ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **D. 4s** ဖြစ်ပါသည်။",
+      "memoryHook": "Outermost orbital of 3d series = **4s**!",
+      "examTrap": "3d နှင့် မမှားပါစေနှင့်။"
+    },
+    {
+      "id": "ch6_mc_4",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "4. The essential electronic configuration of Zn²⁺ is --------.",
+      "options": [
+        "A. 3d⁷",
+        "B. 3d⁸",
+        "C. 3d⁹",
+        "D. 3d¹⁰"
+      ],
+      "answer": "D",
+      "hint": "Zinc (₃₀Zn) သည် [Ar] 4s² 3d¹⁰ ဖြစ်သည်။ Zn²⁺ ဖြစ်ရန် 4s² မှ electron ၂ လုံး ထုတ်လိုက်ပါ။",
+      "explanation": "အဖြေမှန်မှာ **D. 3d¹⁰** ဖြစ်ပါသည်။ ₃₀Zn ([Ar] 4s² 3d¹⁰) မှ outermost 4s² ကို ဖယ်ရှားလိုက်သောအခါ 3d¹⁰ ကျန်ရှိပါသည်။",
+      "memoryHook": "Zn (30) → Zn²⁺ ဖြစ်ရင် 4s² ပြုတ်ပြီး **3d¹⁰** (အပြည့်) ကျန်တယ်!",
+      "examTrap": "3d⁸ ဟု မှားတွက်မိတတ်သည် (3d ထဲက မထုတ်ရပါ၊ 4s ထဲက ထုတ်ရမည်)။"
+    },
+    {
+      "id": "ch6_mc_5",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "5. The essential electronic configuration of the ₂₇Co is --------.",
+      "options": [
+        "A. 4s² 3d⁵",
+        "B. 4s² 3d⁷",
+        "C. 4s¹ 3d⁸",
+        "D. 3d⁷"
+      ],
+      "answer": "B",
+      "hint": "Cobalt ၏ atomic number သည် 27 ဖြစ်သည်။ [Ar] (18) အပြင် electron ၉ လုံး ကျန်သည်။",
+      "explanation": "အဖြေမှန်မှာ **B. 4s² 3d⁷** ဖြစ်ပါသည်။ 18 + 2 + 7 = 27 ဖြစ်သည်။",
+      "memoryHook": "₂₇Co → အဆုံးဂဏန်း 7 ဖြစ်လို့ **4s² 3d⁷**!",
+      "examTrap": "D. 3d⁷ သည် Co²⁺ ion အတွက်သာ ဖြစ်ပြီး neutral atom ₂₇Co အတွက် 4s² ပါရမည်။"
+    },
+    {
+      "id": "ch6_mc_6",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "6. The electronic configuration of Fe²⁺ ion is --------. (Given: ₂₆Fe)",
+      "options": [
+        "A. [Ar] 4s² 3d⁴",
+        "B. [Ar] 4s¹ 3d⁵",
+        "C. [Ar] 3d⁶",
+        "D. [Ar] 3d⁵"
+      ],
+      "answer": "C",
+      "hint": "₂₆Fe = [Ar] 4s² 3d⁶ မှ electron ၂ လုံး ထုတ်လိုက်ပါ။ ဘယ် orbital က အရင်ထွက်မလဲ?",
+      "explanation": "အဖြေမှန်မှာ **C. [Ar] 3d⁶** ဖြစ်ပါသည်။ 4s² မှ ၂ လုံးလုံး ထွက်သွားသဖြင့် [Ar] 3d⁶ ကျန်ပါသည်။",
+      "memoryHook": "Fe²⁺ = [Ar] **3d⁶** | Fe³⁺ = [Ar] **3d⁵**",
+      "examTrap": "A. [Ar] 4s² 3d⁴ သည် 3d မှ မှားထုတ်မိသော ထောင်ချောက်အဖြေ ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_7",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "7. The number of unpaired electrons present in Cu⁺ ion is --------.",
+      "options": [
+        "A. one",
+        "B. two",
+        "C. zero",
+        "D. three"
+      ],
+      "answer": "C",
+      "hint": "₂₉Cu = [Ar] 4s¹ 3d¹⁰ ဖြစ်သည်။ Cu⁺ ဖြစ်ရန် 4s¹ မှ ၁ လုံး ထုတ်လိုက်လျှင် 3d¹⁰ ကျန်သည်။ 3d orbital ၅ ခန်းလုံး ပြည့်နေပြီလား?",
+      "explanation": "အဖြေမှန်မှာ **C. zero** ဖြစ်ပါသည်။ Cu⁺ = [Ar] 3d¹⁰ ဖြစ်သောကြောင့် 3d orbitals ၅ ခုလုံးတွင် electron ၂ လုံးစီ အပြည့် (paired) ရှိနေပြီး unpaired electron လုံးဝ မရှိပါ (zero)။",
+      "memoryHook": "Cu⁺ = 3d¹⁰ (အပြည့်) → Unpaired electron = **zero**! (Cu²⁺ ဆိုမှ 3d⁹ မို့ unpaired 1 လုံးရှိမယ်)",
+      "examTrap": "Cu²⁺ နှင့် မှားပြီး A. one ဟု မရွေးမိစေရန် အပေါင်းလက္ခဏာ (Cu⁺ vs Cu²⁺) ကို သေချာကြည့်ပါ။"
+    },
+    {
+      "id": "ch6_mc_8",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "8. The first element in the 3d transition element is --------.",
+      "options": [
+        "A. copper",
+        "B. nickel",
+        "C. scandium",
+        "D. vanadium"
+      ],
+      "answer": "C",
+      "hint": "3d series (Z=21 မှ 30) ၏ ပထမဆုံး ဒြပ်စင် (Z=21) မှာ ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **C. scandium** (₂₁Sc) ဖြစ်ပါသည်။",
+      "memoryHook": "Sc, Ti, V, Cr, Mn, Fe, Co, Ni, Cu, Zn → ပထမဆုံးက **Scandium**!",
+      "examTrap": "နံပါတ် ၈ နှင့် ၉ သည် မေးခွန်းပုံစံ အနည်းငယ်သာ ကွဲပြီး အဖြေအတူတူပင် ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_9",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "9. The first transition element of the 3d series is --------.",
+      "options": [
+        "A. zinc",
+        "B. vanadium",
+        "C. scandium",
+        "D. titanium"
+      ],
+      "answer": "C",
+      "hint": "3d series ၏ အစဆုံး ဒြပ်စင်ကို ရွေးပါ။",
+      "explanation": "အဖြေမှန်မှာ **C. scandium** ဖြစ်ပါသည်။",
+      "memoryHook": "First of 3d = **Scandium** (Z=21)!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_10",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "10. The 3d transition series contain elements having the atomic numbers from --------.",
+      "options": [
+        "A. 21 to 31",
+        "B. 21 to 30",
+        "C. 22 to 30",
+        "D. 21 to 29"
+      ],
+      "answer": "B",
+      "hint": "Scandium (Z=21) မှ Zinc (Z=30) အထိ ဖြစ်သည်။",
+      "explanation": "အဖြေမှန်မှာ **B. 21 to 30** ဖြစ်ပါသည်။ စုစုပေါင်း ဒြပ်စင် ၁၀ မျိုး ပါဝင်သည်။",
+      "memoryHook": "3d series = **21 to 30** (Sc 21 မှ Zn 30 အထိ)!",
+      "examTrap": "21 to 29 ဟု လှည့်မေးလျှင် မမှားပါစေနှင့် — ပြဋ္ဌာန်းစာအုပ်အရ 3d series တွင် 21 to 30 ပါဝင်သည်။"
+    },
+    {
+      "id": "ch6_mc_11",
+      "type": "mcq",
+      "topic": "Electronic Configurations",
+      "question": "11. The third series 5d transition elements run from lanthanum through --------.",
+      "options": [
+        "A. cadmium",
+        "B. zinc",
+        "C. mercury",
+        "D. yttrium"
+      ],
+      "answer": "C",
+      "hint": "3d = Sc to Zn | 4d = Y to Cd | 5d = La to ?",
+      "explanation": "အဖြေမှန်မှာ **C. mercury** (Hg) ဖြစ်ပါသည်။",
+      "memoryHook": "5d series = Lanthanum (La) to **Mercury (Hg)**!",
+      "examTrap": "Cadmium သည် 4d series ၏ အဆုံးဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_12",
+      "type": "mcq",
+      "topic": "General Properties",
+      "question": "12. Transition elements are significantly -------- reactive than Group I metals.",
+      "options": [
+        "A. more",
+        "B. less",
+        "C. strong",
+        "D. better"
+      ],
+      "answer": "B",
+      "hint": "True/False နံပါတ် ၁၅ ကို ပြန်သတိရပါ — Group I (Alkali metals) ထက် ဓာတ်ပြုမှု နည်းပါသည်။",
+      "explanation": "အဖြေမှန်မှာ **B. less** ဖြစ်ပါသည်။",
+      "memoryHook": "Transition metals = **less** reactive than Group I!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_13",
+      "type": "mcq",
+      "topic": "General Properties",
+      "question": "13. In 3d transition series, the element which has the lowest melting point is --------.",
+      "options": [
+        "A. Sc",
+        "B. Cu",
+        "C. Ni",
+        "D. Zn"
+      ],
+      "answer": "D",
+      "hint": "3d orbital ထဲမှာ unpaired electron လုံးဝမရှိဘဲ metallic bond အပျော့ဆုံးဖြစ်တဲ့ နောက်ဆုံးဒြပ်စင်က ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **D. Zn** (Zinc) ဖြစ်ပါသည်။ Zn တွင် 3d¹⁰ 4s² ဖြစ်ပြီး unpaired 3d electrons မရှိသောကြောင့် metallic bonding အားနည်းကာ 3d series ထဲတွင် အရည်ပျော်မှတ် အနိမ့်ဆုံး (lowest melting point) ဖြစ်သည်။",
+      "memoryHook": "3d series မှာ အရည်ပျော်မှတ် အနိမ့်ဆုံး = **Zn** (420 °C ခန့်သာ ရှိသည်)!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_14",
+      "type": "mcq",
+      "topic": "Chemical Properties",
+      "question": "14. In general, transition metals do not -------- readily in the atmosphere.",
+      "options": [
+        "A. corrode",
+        "B. combust",
+        "C. neutralise",
+        "D. acidify"
+      ],
+      "answer": "A",
+      "hint": "လေထုထဲမှာ အလွယ်တကူ သံချေးတက်/တိုက်စားခြင်း မခံရပါဘူး။ အင်္ဂလိပ်လို ဘယ်စကားလုံးလဲ?",
+      "explanation": "အဖြေမှန်မှာ **A. corrode** ဖြစ်ပါသည်။",
+      "memoryHook": "Do not **corrode** readily in the atmosphere!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_15",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "15. Transition elements exhibit variable valency because they release electrons from orbitals.",
+      "options": [
+        "A. ns",
+        "B. np",
+        "C. (n-1)d",
+        "D. (n-1)d & ns"
+      ],
+      "answer": "D",
+      "hint": "Variable valency (oxidation state အမျိုးမျိုး) ပြနိုင်တာဟာ orbital နှစ်ခုလုံးက electron တွေ ထုတ်ပေးနိုင်လို့ပါ။ ဘယ်နှစ်ခုလဲ?",
+      "explanation": "အဖြေမှန်မှာ **D. (n-1)d & ns** ဖြစ်ပါသည်။ ns နှင့် (n-1)d orbitals နှစ်ခုလုံး၏ စွမ်းအင်ကွာဟချက် နည်းပါးသောကြောင့် နှစ်ခုလုံးမှ electron များ ဓာတ်ပြုမှုတွင် ပါဝင်နိုင်သည်။",
+      "memoryHook": "Variable valency = **(n-1)d & ns** နှစ်ခုလုံး ပေါင်းစွမ်းဆောင်မှု!",
+      "examTrap": "ns တစ်ခုတည်း သို့မဟုတ် (n-1)d တစ်ခုတည်း မရွေးမိစေရန် သတိပြုပါ။"
+    },
+    {
+      "id": "ch6_mc_16",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "16. -------- pair of transition metals of the 3d series do not show a variable oxidation state.",
+      "options": [
+        "A. Sc and Zn",
+        "B. Ti and V",
+        "C. Mn and Cr",
+        "D. Fe and Ni"
+      ],
+      "answer": "A",
+      "hint": "3d series ရဲ့ အစဆုံး (Z=21) နဲ့ အဆုံးဆုံး (Z=30) ဒြပ်စင်နှစ်ခုဟာ oxidation state တစ်မျိုးတည်း (Sc³⁺ နဲ့ Zn²⁺) ပဲ ပြပါတယ်။",
+      "explanation": "အဖြေမှန်မှာ **A. Sc and Zn** ဖြစ်ပါသည်။ Scandium သည် +3 တစ်မျိုးတည်းသာ ပြပြီး Zinc သည် +2 တစ်မျိုးတည်းသာ ပြပါသည်။",
+      "memoryHook": "အစဆုံး **Sc** (+3) နဲ့ အဆုံးဆုံး **Zn** (+2) ဟာ Variable oxidation state မပြဘူး!",
+      "examTrap": "အလွန်မေးလေ့ရှိသော အရေးကြီးမေးခွန်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_17",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "17. The highest oxidation state is -------- for manganese.",
+      "options": [
+        "A. +7",
+        "B. +2",
+        "C. +4",
+        "D. +5"
+      ],
+      "answer": "A",
+      "hint": "₂₅Mn သည် [Ar] 4s² 3d⁵ ဖြစ်သည်။ 2 + 5 = ?",
+      "explanation": "အဖြေမှန်မှာ **A. +7** ဖြစ်ပါသည်။ (ဥပမာ KMnO₄ တွင် Mn ၏ oxidation state မှာ +7 ဖြစ်သည်)။",
+      "memoryHook": "Mn highest oxidation state = **+7** (KMnO₄)!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_18",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "18. Transition metals usually have their -------- oxidation states in compounds with fluorine.",
+      "options": [
+        "A. zero",
+        "B. lowest",
+        "C. medium",
+        "D. highest"
+      ],
+      "answer": "D",
+      "hint": "Fluorine (F) သည် အလွန်အားကောင်းသော oxidising agent ဖြစ်ပြီး electronegativity အမြင့်ဆုံး ဖြစ်သည်။",
+      "explanation": "အဖြေမှန်မှာ **D. highest** ဖြစ်ပါသည်။ Fluorine နှင့် Oxygen တို့သည် အလွန်အားကောင်းသော oxidising agents များဖြစ်သောကြောင့် transition metals များကို ၎င်းတို့၏ အမြင့်ဆုံး oxidation states (highest oxidation states) အထိ ရောက်စေသည်။",
+      "memoryHook": "Fluorine / Oxygen နဲ့ ပေါင်းရင် **highest** oxidation state ရောက်တယ်!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_19",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "19. The 3d series transition elements have --------.",
+      "options": [
+        "A. low melting points and boiling points",
+        "B. catalytic activity",
+        "C. no distinctive colour",
+        "D. high reactivity with water"
+      ],
+      "answer": "B",
+      "hint": "Transition metals တွေရဲ့ ထင်ရှားတဲ့ လက္ခဏာ (characteristic) ၄ ချက်ထဲက တစ်ခုကို ရွေးပါ။",
+      "explanation": "အဖြေမှန်မှာ **B. catalytic activity** (ဓာတ်ကူပစ္စည်းအဖြစ် လုပ်ဆောင်နိုင်စွမ်း) ဖြစ်ပါသည်။ (A, C, D တို့သည် အမှားများ ဖြစ်ကြသည်)။",
+      "memoryHook": "Transition characteristics: Variable oxidation states, Coloured ions, **Catalytic activity**, Paramagnetic/Ferromagnetic!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_20",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "20. Many transition elements and their compounds act as good -------- for specific reactions.",
+      "options": [
+        "A. reactors",
+        "B. catalysts",
+        "C. inhibitors",
+        "D. Insulators"
+      ],
+      "answer": "B",
+      "hint": "ဓာတ်ပြုမှုတွေ မြန်ဆန်စေဖို့ ကူညီပေးတဲ့ ပစ္စည်းကို ဘာခေါ်သလဲ?",
+      "explanation": "အဖြေမှန်မှာ **B. catalysts** ဖြစ်ပါသည်။",
+      "memoryHook": "Good **catalysts** for specific reactions!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_21",
+      "type": "mcq",
+      "topic": "Characteristics",
+      "question": "21. A transition metal catalyst, --------, is used in the hydrogenation of alkene.",
+      "options": [
+        "A. copper",
+        "B. iron",
+        "C. nickel",
+        "D. titanium"
+      ],
+      "answer": "C",
+      "hint": "Alkene (မပြည့်ဝဟိုက်ဒရိုကာဗွန်) ကို ဟိုက်ဒရိုဂျင်ပေါင်းထည့် (hydrogenation) ပြီး Alkane လုပ်တဲ့အခါ ဘယ် catalyst သုံးသလဲ?",
+      "explanation": "အဖြေမှန်မှာ **C. nickel** (Ni) ဖြစ်ပါသည်။",
+      "memoryHook": "Hydrogenation of alkene = **Nickel (Ni)** catalyst!",
+      "examTrap": "Iron သည် Haber process (ammonia ထုတ်လုပ်ခြင်း) အတွက် ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_22",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "22. In stainless steel, iron is mixed with --------.",
+      "options": [
+        "A. Cu and Au",
+        "B. Cu and Cr",
+        "C. Cu and Ni",
+        "D. Ni and Cr"
+      ],
+      "answer": "D",
+      "hint": "သံချေးမတက်တဲ့ စတီးလ် (stainless steel) လုပ်ဖို့ သံ (iron) ကို ဘယ်သတ္တု ၂ မျိုးနဲ့ ရောစပ်သလဲ?",
+      "explanation": "အဖြေမှန်မှာ **D. Ni and Cr** (Nickel and Chromium) ဖြစ်ပါသည်။",
+      "memoryHook": "Stainless steel = Fe + **Ni and Cr**!",
+      "examTrap": "Cu (Copper) ပါသော အတွဲများကို ရှောင်ပါ။"
+    },
+    {
+      "id": "ch6_mc_23",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "23. -------- steel is extremely strong and is used for railway tracks.",
+      "options": [
+        "A. Chromium",
+        "B. Manganese",
+        "C. Vanadium",
+        "D. Cobalt"
+      ],
+      "answer": "B",
+      "hint": "Blank Type နံပါတ် ၂၁ ကို ပြန်သတိရပါ — မီးရထားသံလမ်း အတွက် ဘာသံမဏိလဲ?",
+      "explanation": "အဖြေမှန်မှာ **B. Manganese** ဖြစ်ပါသည်။",
+      "memoryHook": "Railway tracks = **Manganese** steel!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_24",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "24. -------- is used to reduce the aromatics and improve the octane rating in gasoline.",
+      "options": [
+        "A. Manganese",
+        "B. Titanium",
+        "C. Vanadium",
+        "D. Chromium"
+      ],
+      "answer": "A",
+      "hint": "ဓာတ်ဆီ (gasoline) မှာ octane rating မြှင့်တင်ဖို့ ဘယ်သတ္တုဒြပ်ပေါင်းကို သုံးသလဲ?",
+      "explanation": "အဖြေမှန်မှာ **A. Manganese** ဖြစ်ပါသည်။ (Manganese ဒြပ်ပေါင်း MMT ကို ဓာတ်ဆီ၏ octane rating မြှင့်တင်ရန် အသုံးပြုသည်)။",
+      "memoryHook": "Gasoline octane rating & Railway tracks = **Manganese**!",
+      "examTrap": "နံပါတ် ၂၄ နှင့် ၂၅ သည် မေးခွန်းတူပြီး ရွေးချယ်စရာ (Options) နေရာ ပြောင်းထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_25",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "25. -------- is used to reduce the aromatics and improve the octane rating in gasoline.",
+      "options": [
+        "A. Chromium",
+        "B. Cobalt",
+        "C. Nickel",
+        "D. Manganese"
+      ],
+      "answer": "D",
+      "hint": "ဓာတ်ဆီ (gasoline) octane rating မြှင့်တင်ရာမှာ သုံးတာ ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **D. Manganese** ဖြစ်ပါသည်။",
+      "memoryHook": "Octane rating in gasoline = **Manganese**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_26",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "26. -------- ion has brilliant blue colour used as paint, ink, and pigments.",
+      "options": [
+        "A. Iron",
+        "B. Nickel",
+        "C. Manganese",
+        "D. Cobalt"
+      ],
+      "answer": "D",
+      "hint": "Brilliant blue colour (တောက်ပသော အပြာရောင်) = ?",
+      "explanation": "အဖြေမှန်မှာ **D. Cobalt** ဖြစ်ပါသည်။",
+      "memoryHook": "Brilliant blue pigment = **Cobalt**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_27",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "27. Copper is used as an electrical wire because it is a good -------- of electricity.",
+      "options": [
+        "A. conductor",
+        "B. insulator",
+        "C. thermometer",
+        "D. adaptor"
+      ],
+      "answer": "A",
+      "hint": "ကြေးနီ (Copper) က လျှပ်စစ်စီးကူးမှု အလွန်ကောင်းတဲ့ ပစ္စည်း ဖြစ်ပါတယ်။",
+      "explanation": "အဖြေမှန်မှာ **A. conductor** (လျှပ်ကူးပစ္စည်း) ဖြစ်ပါသည်။",
+      "memoryHook": "Copper = Good **conductor** of electricity!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_28",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "28. Iron and -------- are essential metals used in modern medicine.",
+      "options": [
+        "A. copper",
+        "B. manganese",
+        "C. cobalt",
+        "D. chromium"
+      ],
+      "answer": "A",
+      "hint": "Blank Type နံပါတ် ၂၆ ကို ပြန်သတိရပါ — Iron နှင့် ဘာသတ္တုလဲ?",
+      "explanation": "အဖြေမှန်မှာ **A. copper** ဖြစ်ပါသည်။",
+      "memoryHook": "Modern medicine = Iron and **copper**!",
+      "examTrap": "မရှိပါ။"
+    },
+    {
+      "id": "ch6_mc_29",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "29. -------- is also used in artificial hip bone replacements, and eyeglass frames.",
+      "options": [
+        "A. Chromium",
+        "B. Nickel",
+        "C. Titanium",
+        "D. Vanadium"
+      ],
+      "answer": "C",
+      "hint": "တင်ပါးဆုံရိုး အတု (artificial hip bone replacements) နဲ့ မျက်မှန်ကိုင်း (eyeglass frames) တွေမှာ သုံးတဲ့ ပေါ့ပါးခိုင်ခံ့ပြီး ခန္ဓာကိုယ်နဲ့ ဓာတ်မတည့်တာ မဖြစ်တဲ့ သတ္တုက ဘာလဲ?",
+      "explanation": "အဖြေမှန်မှာ **C. Titanium** ဖြစ်ပါသည်။",
+      "memoryHook": "Artificial hip bone & Eyeglass frames = **Titanium**!",
+      "examTrap": "နံပါတ် ၂၉ နှင့် ၃၀ သည် မေးခွန်းတူပြီး Options နေရာ ပြောင်းထားခြင်း ဖြစ်သည်။"
+    },
+    {
+      "id": "ch6_mc_30",
+      "type": "mcq",
+      "topic": "Uses of 3d Series",
+      "question": "30. -------- is used in artificial hip bone replacements, and eyeglass frames.",
+      "options": [
+        "A. Titanium",
+        "B. Nickel",
+        "C. Chromium",
+        "D. Cobalt"
+      ],
+      "answer": "A",
+      "hint": "Artificial hip bone replacements နှင့် eyeglass frames တွင် သုံးသော သတ္တုကို ရွေးပါ။",
+      "explanation": "အဖြေမှန်မှာ **A. Titanium** ဖြစ်ပါသည်။",
+      "memoryHook": "Hip bone & Eyeglass frames = **Titanium**!",
+      "examTrap": "မရှိပါ။"
+    }
+  ]
+}
+```[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)
+
+Paste ထည့်ပြီး **Commit changes** နှိပ်လိုက်ပါ။ သိမ်းပြီးသွားရင် GitHub Repository ထဲမှာ `index.html`, `data/index.json`, `data/chem_ch6.json` ၃ ခုလုံး အစုံရှိနေပါပြီ[span_12](start_span)[span_12](end_span)[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)။ အတည်ပြုချက်အနေနဲ့ GitHub ထဲက ဖိုင်စာရင်းကို စစ်ဆေးကြည့်လိုက်ပါ — `data` folder ထဲမှာ ဖိုင် ၂ ခုလုံး ရှိနေလျှင် အဆင်ပြေပါပြီ။
+
+http://googleusercontent.com/lmdx_content/EsYHrgdIiFxxZmsYJlGaTMrVobWPtCcoyENgUUkhHSlqndMdHAVLIGYgqJodvYRveMAoLpReDVbVkiiOBUbnVwXcBCNRXbyFtppvINRkZKWjvAANXFKimlksuIRcHbfOyzdOytnLiSuWxMYlRwGvNsJZsoPbTbJXloXoetJfKqGipzFUGNmOsaDtrGcYzQqVaUzBeheVsmRrqQeSrmkqNVravPOotnjFLjlPDoSkBEDltcKRBdjXhSsDEGJouLqRFnLqKeCkogRbTMiXEVEeLUIBXDkfoaFERdDuKEuDuESXxnkFxtjiCfXbpIDBjLskobZbULmEQ926993
