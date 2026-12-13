@@ -1,0 +1,14 @@
+{
+  "appTitle": "Grade 12 Smart Mastery",
+  "subtitle": "Cognitive Science & Active Recall System",
+  "chapters": [
+    {
+      "id": "chem_ch6",
+      "subject": "Chemistry",
+      "chapter": "Chapter 6: Transition Elements",
+      "description": "Section (A) 1-Mark Questions: True/False (27), Blank Type (28), Multiple Choice (30) — Total 85 Questions",
+      "file": "data/chem_ch6.json",
+      "questionCount": 85
+    }
+  ]
+}
